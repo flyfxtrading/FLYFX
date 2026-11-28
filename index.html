@@ -122,6 +122,34 @@ button{cursor:pointer}
  text-align:center;padding:10px;
  color:#00d69a;font-size:12px;
 }
+.menu-btn {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.menu-panel {
+  display: none;
+  position: absolute;
+  right: 15px;
+  top: 60px;
+  background: #151923;
+  padding: 15px;
+  border-radius: 10px;
+  z-index: 9999;
+  min-width: 170px;
+}
+
+.menu-panel a {
+  display: block;
+  color: white;
+  padding: 12px;
+  text-decoration: none;
+  border-bottom: 1px solid #252b38;
+}
+
 @media(min-width:700px){
  .chartbox,.digits,.modes,.controls,.risk,.session,
  .tradebuttons,.tabs{max-width:850px;margin-left:auto;margin-right:auto}
