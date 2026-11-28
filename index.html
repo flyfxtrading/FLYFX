@@ -315,6 +315,39 @@ for(let i=0;i<10;i++){
 drawChart();
 setInterval(updateChart,1000);
 window.addEventListener('resize',drawChart);
+</script><section id="ai-scanner" style="background:#07111f;color:white;padding:20px;border-radius:15px;margin:20px 0;">
+  <h2 style="color:#00e5a8;">FLYFX AI MARKET SCANNER</h2>
+  <p>Scan the forex market for trading opportunities.</p>
+
+  <select id="market" style="padding:12px;width:100%;margin-bottom:12px;">
+    <option value="XAUUSD">XAUUSD - Gold</option>
+    <option value="EURUSD">EURUSD</option>
+    <option value="GBPUSD">GBPUSD</option>
+    <option value="USDJPY">USDJPY</option>
+  </select>
+
+  <button onclick="scanMarket()" style="background:#00e5a8;padding:12px;width:100%;border:0;border-radius:8px;font-weight:bold;">
+    SCAN MARKET
+  </button>
+
+  <div id="scan-result" style="margin-top:20px;">
+    Scanner ready. Select a market.
+  </div>
+</section>
+
+<script>
+function scanMarket() {
+  const market = document.getElementById("market").value;
+  const result = document.getElementById("scan-result");
+
+  result.innerHTML = `
+    <h3>${market} Scanner</h3>
+    <p>Scanner status: Demo mode</p>
+    <p>Live market data connection: Not connected</p>
+    <p>AI analysis: Awaiting market data</p>
+    <p style="color:#ffcc00;">No trading signal generated yet.</p>
+  `;
+}
 </script>
 </body>
 </html>
