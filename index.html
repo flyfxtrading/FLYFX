@@ -349,5 +349,57 @@ function scanMarket() {
   `;
 }
 </script>
+<!-- FLYFX ACCOUNT DASHBOARD -->
+<section id="flyfx-account" style="background:#07111f;color:white;padding:20px;border-radius:15px;margin:15px;font-family:Arial,sans-serif;">
+  <h2 style="color:#00d4ff;">FLYFX MY ACCOUNT</h2>
+
+  <p>Welcome to FLYFX Trading</p>
+
+  <div style="background:#10243a;padding:15px;border-radius:12px;">
+    <h3>Account Balance</h3>
+    <h2 id="flyfx-balance">$0.00</h2>
+    <p id="flyfx-type">Demo Account</p>
+  </div>
+
+  <h3>Select Account</h3>
+  <button onclick="flyfxAccount('Demo')" style="padding:12px;background:#00bcd4;border:0;border-radius:8px;margin:5px;">Demo Account</button>
+
+  <button onclick="flyfxAccount('Real')" style="padding:12px;background:#ffb300;border:0;border-radius:8px;margin:5px;">Real Account</button>
+
+  <h3>Payments</h3>
+  <button onclick="flyfxPayment('Deposit')" style="padding:12px;margin:5px;">Deposit</button>
+
+  <button onclick="flyfxPayment('Withdraw')" style="padding:12px;margin:5px;">Withdraw</button>
+
+  <h3>Account Services</h3>
+  <button onclick="flyfxPayment('Transaction History')" style="padding:12px;margin:5px;">Transaction History</button>
+
+  <button onclick="flyfxPayment('My Account')" style="padding:12px;margin:5px;">My Account</button>
+
+  <p id="flyfx-message" style="color:#00d4ff;margin-top:15px;"></p>
+
+  <button onclick="flyfxLogout()" style="background:#e53935;color:white;padding:12px;border:0;border-radius:8px;margin-top:15px;">Logout</button>
+</section>
+
+<script>
+function flyfxAccount(type) {
+  document.getElementById("flyfx-type").innerText = type + " Account";
+  document.getElementById("flyfx-balance").innerText = "$0.00";
+  document.getElementById("flyfx-message").innerText =
+    type + " account selected. Broker connection is not yet active.";
+}
+
+function flyfxPayment(action) {
+  document.getElementById("flyfx-message").innerText =
+    action + " service: Payment integration is not yet connected.";
+}
+
+function flyfxLogout() {
+  document.getElementById("flyfx-message").innerText =
+    "Logout requires secure login integration.";
+}
+</script>
+<!-- END FLYFX ACCOUNT DASHBOARD -->
+
 </body>
 </html>
