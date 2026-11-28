@@ -3,668 +3,725 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FLYFX | Trading Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLYFX | Demo Trading</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0d101a;color:white;font-family:Arial,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.top{height:60px;background:#151923;display:flex;align-items:center;justify-content:space-between;padding:0 10px;position:sticky;top:0;z-index:1000;gap:7px}
-.brand{display:flex;align-items:center;gap:8px}
-.logo{color:#00d69a;font-weight:bold;font-size:21px}
-.menu-btn{background:none;border:0;color:white;font-size:27px}
-.balance{background:#252c39;padding:9px;border-radius:20px;font-size:11px}
-.deposit{background:#00bd88;color:white;border:0;padding:10px;border-radius:20px}
-.overlay{display:none;position:fixed;inset:0;background:#000a;z-index:1998}
-.overlay.active{display:block}
-.sidebar{position:fixed;top:0;left:-320px;width:min(310px,85vw);height:100%;overflow:auto;background:#0c101c;z-index:1999;transition:left .3s;padding-bottom:30px}
-.sidebar.active{left:0}
-.profile{padding:25px 18px;border-bottom:1px solid #252b38}
-.profile h3{margin:0 0 7px}
-.profile p{font-size:12px;color:#929aaa}
-.menu-item{display:block;width:100%;padding:16px 19px;text-align:left;color:#d4d9e3;background:none;border:0;font-size:15px}
-.menu-item:active{background:#172c30;color:#00d69a}
-.menu-divider{border:0;border-top:1px solid #252b38;margin:8px 0}
-.tabs{display:flex;gap:20px;overflow:auto;padding:15px;background:#10141f;color:#8993a5;font-size:13px;white-space:nowrap}
-.tabs span{cursor:pointer}
-main{max-width:900px;margin:auto}
-.card{background:#111522;margin:10px;padding:15px;border-radius:10px}
-h2{font-size:18px;margin:5px 0 15px}
-h3{font-size:15px}
-.muted{color:#929bad;font-size:12px}
+body{
+ margin:0;background:#0d101a;color:white;
+ font-family:Arial,sans-serif;
+}
+button{cursor:pointer;font-family:inherit}
+.top{
+ height:55px;background:#151923;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 12px;position:relative;
+ border-bottom:1px solid #252b38;
+}
+.logo{font-size:21px;font-weight:bold;color:#00d69a}
+.menu-btn{background:none;border:0;color:white;font-size:25px}
+.balance{background:#252c39;padding:10px;border-radius:25px;font-size:12px}
+.deposit{background:#00bd88;color:white;border:0;padding:10px;border-radius:22px}
+.menu-panel{
+ display:none;position:absolute;left:0;top:55px;width:280px;
+ background:#0c101c;z-index:50;padding:10px;
+ box-shadow:0 5px 20px #000;
+}
+.menu-panel a{
+ display:block;color:#d4d9e3;text-decoration:none;
+ padding:15px;border-bottom:1px solid #252b38;
+}
+.tabs{
+ display:flex;justify-content:space-around;gap:8px;
+ background:#10141f;padding:15px 3px;
+ color:#8490a3;font-size:11px;
+}
+.tabs span{white-space:nowrap}
+.tabs .active{color:#00d69a}
+.chartbox{background:#111522;padding:12px 9px}
+.charthead{
+ display:flex;justify-content:space-between;
+ align-items:center;font-size:11px;color:#aab2c1;
+ margin-bottom:10px;
+}
+.historical{background:#e83c54;padding:10px;border-radius:20px;color:white}
+canvas{width:100%;height:330px;display:block}
+.digits{
+ display:grid;grid-template-columns:repeat(10,1fr);
+ background:#111522;padding:12px 2px;gap:2px;
+}
+.digitbox{text-align:center;min-width:0}
+.digit{
+ width:30px;height:30px;border-radius:50%;
+ background:#171d2a;margin:auto;
+ display:flex;align-items:center;justify-content:center;
+ font-weight:bold;font-size:13px;
+ border:1px solid #303849;
+}
+.stat{font-size:9px;color:#8490a3;margin-top:5px}
+.digit.hot .digit{border-color:#00d69a;color:#00d69a}
+.digit.cold .digit{border-color:#fa315c;color:#fa315c}
+.modes{display:grid;grid-template-columns:1fr 1fr}
+.mode{
+ height:115px;background:#10141f;color:#858da0;
+ border:0;font-size:12px;
+}
+.mode.active{background:#062522;color:#00d69a}
+.controls{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:1px;background:#252a38;
+}
+.panel{background:#111522;padding:18px 8px;text-align:center}
+.panel-title{font-size:10px;color:#929bad}
+.amount{
+ display:flex;align-items:center;justify-content:space-around;
+ margin-top:10px;font-size:20px;font-weight:bold;
+}
+.adjust{background:none;border:0;color:#aeb6c4;font-size:25px}
+.scanner{
+ width:100%;height:100%;min-height:110px;
+ background:#211c3c;color:#a99aff;border:0;
+ font-weight:bold;font-size:13px;
+}
+.scanner small{display:block;font-size:10px;margin-top:8px;color:#8e87b5}
+.risk{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:1px;background:#252a38;margin-top:1px;
+}
+.risk .panel{padding:25px 3px}
+.risk strong{display:block;margin-top:9px;font-size:15px}
 .green{color:#00d69a}
 .red{color:#fa315c}
 .yellow{color:#ffc34a}
-select,input{background:#20283a;color:white;border:1px solid #343c50;border-radius:7px;padding:12px;width:100%;margin:6px 0}
-.primary{background:#00bd88;color:#07111f;border:0;padding:13px;border-radius:7px;font-weight:bold}
-.secondary{background:#263247;color:white;border:1px solid #39445a;padding:12px;border-radius:7px}
-.danger{background:#e94360;color:white;border:0;padding:10px;border-radius:7px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.stat{background:#192132;padding:13px 5px;border-radius:8px;text-align:center}
-.stat strong{display:block;margin-top:8px}
-#chart{width:100%;height:220px;display:block}
-.pill{padding:6px 10px;background:#202b3a;border-radius:20px;font-size:11px}
-.modebar{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.modebar button{border:0;padding:14px;background:#111522;color:#aeb6c4}
-.modebar button.active{background:#063c31;color:#00d69a}
-.tradebutton{width:100%;border:0;border-radius:8px;padding:16px;color:white;font-weight:bold}
-.buy{background:#00ae80}
-.sell{background:#e83c58}
-.contract{background:#222b3d;color:white;border:1px solid #39465b;padding:14px 5px;border-radius:8px}
-.contract.active{border:2px solid #00d69a;color:#00d69a}
-.position,.result{background:#192132;padding:13px;border-radius:8px;margin:9px 0;font-size:13px}
-.position button{margin-top:8px}
-.notice{font-size:11px;color:#9ba6b8;line-height:1.5}
-.hidden{display:none!important}
-.footer{display:flex;justify-content:space-around;background:#111522;padding:17px;color:#00d69a;margin-top:20px}
-.footer span{cursor:pointer}
+.session{
+ padding:27px 14px;background:#111522;
+ display:flex;justify-content:space-between;
+ font-size:11px;color:#8791a2;
+}
+.tradebuttons{display:grid;grid-template-columns:1fr 1fr;margin-top:25px}
+.tradebuttons button{
+ height:115px;border:0;color:white;
+ font-size:19px;font-weight:bold;
+}
+.even{background:#00c58b}
+.odd{background:#fa2054}
+.tradebuttons small{display:block;font-size:11px;margin-top:8px}
+.footer{
+ display:flex;justify-content:space-around;
+ background:#111522;padding:18px;color:#00d69a;
+ font-size:12px;
+}
+.page{display:none;background:#0d101a;min-height:65vh;padding:18px}
+.page h2{color:#00d69a}
+.card{background:#151e2d;padding:15px;border-radius:10px;margin:12px 0}
+.action{background:#00bd88;color:white;border:0;padding:12px;border-radius:7px}
+#message{
+ background:#111522;text-align:center;
+ padding:12px;color:#00d69a;font-size:12px;
+}
+#scannerResult{line-height:1.8;font-size:12px}
+input,select{
+ background:#20283a;color:white;border:1px solid #3a465b;
+ padding:10px;border-radius:6px;
+}
+@media(min-width:700px){
+ body{max-width:850px;margin:auto}
+ canvas{height:380px}
+}
 </style>
 </head>
+
 <body>
 
 <header class="top">
- <div class="brand">
+ <div style="display:flex;align-items:center;gap:8px">
   <button class="menu-btn" onclick="toggleMenu()">☰</button>
   <span class="logo">✦ FLYFX</span>
  </div>
- <div class="balance">DEMO $<span id="headerBalance">...</span></div>
- <button class="deposit" onclick="showSection('account')">Account</button>
+
+ <div class="balance">D &nbsp;$<span id="balance">10000.00</span></div>
+
+ <button class="deposit" onclick="showDeposit()">Deposit</button>
+
+ <div class="menu-panel" id="menu">
+  <a href="#" onclick="showAccount()">My Account</a>
+  <a href="#" onclick="showTrade()">Demo Account</a>
+  <a href="#" onclick="showReal()">Real Account</a>
+  <a href="#" onclick="showDeposit()">Deposit</a>
+  <a href="#" onclick="showWithdraw()">Withdraw</a>
+  <a href="#" onclick="showHistory()">Transaction History</a>
+  <a href="#" onclick="logout()">Logout</a>
+ </div>
 </header>
 
-<div class="overlay" id="overlay" onclick="closeMenu()"></div>
+<!-- TRADING DASHBOARD -->
 
-<nav class="sidebar" id="sidebar">
- <div class="profile">
-  <h3>✦ FLYFX TRADER</h3>
-  <p>Dual Trading Platform</p>
- </div>
- <button class="menu-item" onclick="showSection('trade')">📊 Trading Dashboard</button>
- <button class="menu-item" onclick="showSection('forex')">💱 Forex Trading</button>
- <button class="menu-item" onclick="showSection('contracts')">🔢 EVEN / ODD Trading</button>
- <hr class="menu-divider">
- <button class="menu-item" onclick="showSection('account')">👤 My Account</button>
- <button class="menu-item" onclick="showSection('positions')">📂 Open Positions</button>
- <button class="menu-item" onclick="showSection('history')">🕘 Trade History</button>
- <hr class="menu-divider">
- <button class="menu-item" onclick="showSection('scanner')">✨ AI Market Scanner</button>
- <button class="menu-item" onclick="showSection('account')">💳 Payment Information</button>
- <button class="menu-item" onclick="alert('Help centre coming soon')">❔ Help Centre</button>
- <button class="menu-item" onclick="alert('Secure login integration required')">🚪 Log out</button>
-</nav>
+<div id="tradePage">
 
 <nav class="tabs">
- <span onclick="showSection('trade')">◉ Dashboard</span>
- <span onclick="showSection('forex')">💱 Forex</span>
- <span onclick="showSection('contracts')">▦ Even/Odd</span>
- <span onclick="showSection('positions')">◷ Positions</span>
+ <span>◉ Matches/Differs</span>
+ <span class="active">▦ Even/Odd</span>
+ <span>↕ Over/Under</span>
 </nav>
 
-<main>
-
-<section id="trade" class="card">
- <div class="row">
-  <h2>FLYFX Trading Dashboard</h2>
-  <span class="pill green">DEMO</span>
- </div>
- <div class="grid2">
-  <div class="stat"><span class="muted">Forex Demo Equity</span><strong class="green" id="equity">$10,000.00</strong></div>
-  <div class="stat"><span class="muted">Open Positions</span><strong id="openCount">0</strong></div>
- </div>
- <div class="row" style="margin:18px 0 10px">
-  <strong id="chartSymbol">XAUUSD</strong>
-  <strong id="marketPrice">Loading...</strong>
+<section class="chartbox">
+ <div class="charthead">
+  <span>Vol 10 (1s)<br>
+   <span id="price">9465.39</span>
+   <span id="trendChange" class="green">+0.00%</span>
+  </span>
+  <span class="historical">Historical View</span>
+  <span>100%</span>
  </div>
  <canvas id="chart"></canvas>
- <p class="notice" id="feedStatus">Connecting to market prices...</p>
- <div class="grid2">
-  <button class="primary" onclick="showSection('forex')">FOREX TRADING</button>
-  <button class="secondary" onclick="showSection('contracts')">EVEN / ODD TRADING</button>
+</section>
+
+<!-- DIGIT STATISTICS -->
+
+<div class="digits" id="digits"></div>
+
+<!-- AUTO AND MANUAL -->
+
+<section class="modes">
+ <button class="mode active" id="auto" onclick="setMode('auto')">● AUTO</button>
+ <button class="mode" id="manual" onclick="setMode('manual')">● MANUAL</button>
+</section>
+
+<!-- STAKE AND SCANNER -->
+
+<section class="controls">
+ <div class="panel">
+  <div class="panel-title">STAKE</div>
+  <div class="amount">
+   <button class="adjust" onclick="changeStake(-1)">−</button>
+   $<span id="stake">10</span>
+   <button class="adjust" onclick="changeStake(1)">+</button>
+  </div>
+ </div>
+
+ <div class="panel" style="padding:0">
+  <button class="scanner" onclick="scanMarket()">
+   ✨ AI Scanner
+   <small id="scantext">Find best market</small>
+  </button>
  </div>
 </section>
 
-<section id="forex" class="card hidden">
- <h2>💱 Forex Demo Trading</h2>
- <p class="muted">Place simulated broker demo orders.</p>
+<!-- RISK SETTINGS -->
 
- <label class="muted">Market</label>
- <select id="symbol" onchange="changeSymbol()">
-  <option value="XAUUSD">XAUUSD - Gold</option>
-  <option value="EURUSD">EURUSD</option>
-  <option value="GBPUSD">GBPUSD</option>
-  <option value="USDJPY">USDJPY</option>
- </select>
-
- <div class="stat">
-  <span class="muted">Market Price</span>
-  <strong id="forexPrice">Loading...</strong>
+<section class="risk">
+ <div class="panel">
+  <span class="green panel-title">TAKE PROFIT</span>
+  <strong>$ <span id="profit">200</span></strong>
  </div>
 
- <label class="muted">Lot size (0.01–1.00)</label>
- <input id="lots" type="number" min="0.01" max="1" step="0.01" value="0.01">
-
- <label class="muted">Stop Loss (optional)</label>
- <input id="stopLoss" type="number" placeholder="Stop loss price">
-
- <label class="muted">Take Profit (optional)</label>
- <input id="takeProfit" type="number" placeholder="Take profit price">
-
- <div class="grid2">
-  <button class="tradebutton buy" onclick="openForex('buy')">BUY ▲</button>
-  <button class="tradebutton sell" onclick="openForex('sell')">SELL ▼</button>
- </div>
- <div id="forexMessage" class="result">Waiting for market data and demo account.</div>
- <p class="notice">Forex orders use the external demo simulator, not your Exness or Deriv account.</p>
-</section>
-
-<section id="contracts" class="card hidden">
- <h2>🔢 Digit Contracts Demo</h2>
- <p class="muted">Practice random-number contracts using a separate local demo wallet.</p>
- <div class="stat">
-  <span class="muted">Digit Demo Balance</span>
-  <strong class="green" id="digitBalance">$10,000.00</strong>
+ <div class="panel" onclick="editRisk('loss')">
+  <span class="red panel-title">STOP LOSS</span>
+  <strong>$ <span id="loss">999</span></strong>
  </div>
 
- <div class="grid4" style="margin-top:15px">
-  <button class="contract active" id="evenBtn" onclick="selectContract('EVEN')">EVEN</button>
-  <button class="contract" id="oddBtn" onclick="selectContract('ODD')">ODD</button>
-  <button class="contract" id="overBtn" onclick="selectContract('OVER')">OVER 4</button>
-  <button class="contract" id="underBtn" onclick="selectContract('UNDER')">UNDER 5</button>
+ <div class="panel" onclick="editRisk('multiplier')">
+  <span class="yellow panel-title">MULTIPLIER</span>
+  <strong>× <span id="multiplier">2</span></strong>
  </div>
-
- <label class="muted">Stake ($)</label>
- <input id="contractStake" type="number" value="10" min="1" max="1000">
-
- <button class="primary" style="width:100%;margin-top:12px" onclick="playContract()">PLACE DEMO CONTRACT</button>
- <div id="contractResult" class="result">Waiting for your first contract.</div>
- <p class="notice">Random simulator only. Not connected to Deriv. Illustrative 1.90x payout.</p>
 </section>
 
-<section id="scanner" class="card hidden">
- <h2>✨ FLYFX AI MARKET SCANNER</h2>
- <p class="muted">Live quotes and technical analysis using five-minute candles.</p>
+<div class="session">
+ <span>● Session &nbsp; Demo</span>
+ <span class="green" id="sessionProfit">+0.00</span>
+</div>
 
- <label class="muted">Choose Market</label>
- <select id="scanSymbol">
-  <option value="XAUUSD">XAUUSD - Gold</option>
-  <option value="EURUSD">EURUSD</option>
-  <option value="GBPUSD">GBPUSD</option>
-  <option value="USDJPY">USDJPY</option>
- </select>
+<div id="message">FLYFX DEMO TRADING READY</div>
 
- <button class="primary" style="width:100%" id="scanButton" onclick="runScanner()">SCAN MARKET</button>
- <div id="scannerResult" class="result">Scanner ready. Press Scan Market.</div>
- <p class="notice">Signals are technical analysis, not guaranteed predictions or financial advice.</p>
+<section class="tradebuttons">
+ <button class="even" onclick="placeTrade('EVEN')">
+  EVEN
+  <small>$<span class="stakecopy">10</span></small>
+ </button>
+
+ <button class="odd" onclick="placeTrade('ODD')">
+  ODD
+  <small>$<span class="stakecopy">10</span></small>
+ </button>
 </section>
 
-<section id="positions" class="card hidden">
- <h2>📂 Open Forex Positions</h2>
- <button class="secondary" onclick="loadPositions()">REFRESH POSITIONS</button>
- <div id="positionsList">Loading positions...</div>
-</section>
+</div>
 
-<section id="history" class="card hidden">
- <h2>🕘 Forex Trade History</h2>
- <button class="secondary" onclick="loadHistory()">REFRESH HISTORY</button>
- <div id="historyList">Loading history...</div>
- <h3>Digit contract history</h3>
- <div id="digitHistory">No contracts yet.</div>
-</section>
+<!-- POSITIONS PAGE -->
 
-<section id="account" class="card hidden">
- <h2>👤 My Account</h2>
- <div class="stat">
-  <span class="muted">Forex Demo Balance</span>
-  <strong class="green" id="accountBalance">Connecting...</strong>
+<div class="page" id="positionsPage">
+ <h2>FLYFX POSITIONS</h2>
+ <div id="positionsList">No open positions.</div>
+ <h3>Recent Trades</h3>
+ <div id="historyList">No trades yet.</div>
+</div>
+
+<!-- ACCOUNT PAGE -->
+
+<div class="page" id="accountPage">
+ <h2>MY ACCOUNT</h2>
+ <div class="card">
+  <p>Account Type: Demo</p>
+  <h2>$<span id="accountBalance">10000.00</span></h2>
+  <p>FLYFX Demo Trading Account</p>
  </div>
- <p class="muted" id="accountStatus">Checking demo account...</p>
- <button class="primary" style="width:100%" onclick="createDemoAccount()">CREATE / CONNECT DEMO ACCOUNT</button>
- <button class="secondary" style="width:100%;margin-top:10px" onclick="resetDemo()">RESET FOREX DEMO ACCOUNT</button>
- <hr class="menu-divider">
- <h3>Real Account</h3>
- <p class="notice">Real trading is not enabled. Broker authorization and a secure backend are required before real orders can be placed.</p>
- <h3>Payments</h3>
- <p class="notice">Deposits and withdrawals are not enabled. A verified payment provider and secure backend are required.</p>
-</section>
+ <p>Trading profit: <span id="accountProfit">$0.00</span></p>
+</div>
 
-</main>
+<div class="page" id="paymentPage">
+ <h2 id="paymentTitle">PAYMENTS</h2>
+ <div class="card">
+  <p id="paymentInfo">Demo payment services are not connected.</p>
+ </div>
+</div>
 
 <footer class="footer">
- <span onclick="showSection('trade')">▥ Trade</span>
- <span onclick="showSection('positions')">◷ Positions</span>
- <span onclick="showSection('account')">◉ Account</span>
+ <span onclick="showTrade()">▥ Trade</span>
+ <span onclick="showPositions()">◷ Positions</span>
 </footer>
 
 <script>
-/* FLYFX CONFIGURATION */
-const API='https://biquote.io';
-const KEY_NAME='flyfx_demo_account_key_v1';
-const DIGIT_KEY='flyfx_digit_demo_v1';
 
-let accountKey=localStorage.getItem(KEY_NAME);
-let account=null;
-let symbol='XAUUSD';
-let prices={};
-let candles=[];
-let selectedContract='EVEN';
-let digitState={balance:10000,history:[]};
-let scanBusy=false;
+// FLYFX DEMO ENGINE
 
-try{
- const saved=localStorage.getItem(DIGIT_KEY);
- if(saved){
-  const parsed=JSON.parse(saved);
-  if(Number.isFinite(parsed.balance)&&Array.isArray(parsed.history)){
-   digitState=parsed;
-  }
- }
-}catch(e){}
+let stake=10;
+let balance=10000;
+let mode='auto';
+let price=9465.39;
+let values=[];
+let ticks=[];
+let positions=[];
+let history=[];
+let sessionProfit=0;
+let takeProfit=200;
+let stopLoss=999;
+let multiplier=2;
+let initialBalance=10000;
+let tradingStopped=false;
 
-async function api(path,options={}){
- const headers={'Content-Type':'application/json',...(options.headers||{})};
- if(accountKey)headers['X-Demo-Key']=accountKey;
- const response=await fetch(API+path,{...options,headers});
- const data=await response.json().catch(()=>({}));
- if(!response.ok){
-  throw new Error(data.message||data.code||'Request failed ('+response.status+')');
- }
- return data;
+const $=id=>document.getElementById(id);
+
+// Simulated demo market
+
+for(let i=0;i<100;i++){
+ price+=(Math.random()-.5)*8;
+ values.push(price);
+ ticks.push(Math.floor(Math.random()*10));
 }
 
-/* MENU */
-function toggleMenu(){
- document.getElementById('sidebar').classList.toggle('active');
- document.getElementById('overlay').classList.toggle('active');
-}
-function closeMenu(){
- document.getElementById('sidebar').classList.remove('active');
- document.getElementById('overlay').classList.remove('active');
-}
-function showSection(id){
- document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));
- document.getElementById(id).classList.remove('hidden');
- closeMenu();
- window.scrollTo({top:0,behavior:'smooth'});
- if(id==='positions')loadPositions();
- if(id==='history')loadHistory();
- if(id==='account')loadAccount();
+price=9465.39;
+
+function lastDigit(p){
+ return Math.abs(Math.floor(p*100))%10;
 }
 
-/* DEMO ACCOUNT */
-async function createDemoAccount(){
- try{
-  document.getElementById('accountStatus').textContent='Connecting...';
-  const data=await fetch(API+'/api/demo/accounts',{
-   method:'POST',
-   headers:{'Content-Type':'application/json'},
-   body:JSON.stringify({
-    balance:10000,
-    leverage:100,
-    stopOutLevel:50,
-    name:'FLYFX Demo'
-   })
-  });
-  const result=await data.json();
-  if(!data.ok)throw new Error(result.message||'Account creation failed');
-
-  accountKey=result.accountKey;
-  if(!accountKey)throw new Error('Demo key was not returned. Contact the data provider.');
-
-  localStorage.setItem(KEY_NAME,accountKey);
-  document.getElementById('accountStatus').textContent='Demo account created successfully.';
-  await loadAccount();
- }catch(e){
-  document.getElementById('accountStatus').textContent='Error: '+e.message;
- }
-}
-
-async function loadAccount(){
- if(!accountKey){
-  document.getElementById('accountStatus').textContent='No demo account yet. Create one.';
-  document.getElementById('accountBalance').textContent='$0.00';
-  return;
- }
- try{
-  account=await api('/api/demo/account');
-  const balance=Number(account.balance);
-  const equity=Number(account.equity);
-  document.getElementById('accountBalance').textContent='$'+balance.toFixed(2);
-  document.getElementById('headerBalance').textContent=balance.toFixed(2);
-  document.getElementById('equity').textContent='$'+equity.toFixed(2);
-  document.getElementById('accountStatus').textContent='Connected demo account. No real money.';
- }catch(e){
-  document.getElementById('accountStatus').textContent='Account error: '+e.message;
- }
-}
-
-async function resetDemo(){
- if(!accountKey){
-  alert('Create a demo account first.');
-  return;
- }
- if(!confirm('Reset your Forex demo account to $10,000?'))return;
- try{
-  await api('/api/demo/account/reset',{
-   method:'POST',
-   body:JSON.stringify({balance:10000})
-  });
-  await loadAccount();
-  await loadPositions();
-  alert('Demo account reset.');
- }catch(e){alert(e.message);}
-}
-
-/* LIVE MARKET QUOTES */
-async function loadQuote(sym){
- try{
-  const response=await fetch(API+'/api/'+sym+'?allowStale=false');
-  if(!response.ok)throw new Error('No fresh quote');
-  const data=await response.json();
-  if(!Number.isFinite(Number(data.mid)))throw new Error('Invalid quote');
-  prices[sym]=data;
-  return data;
- }catch(e){
-  throw e;
- }
-}
-
-async function refreshQuotes(){
- const symbols=['XAUUSD','EURUSD','GBPUSD','USDJPY'];
- await Promise.allSettled(symbols.map(loadQuote));
- updatePriceDisplay();
-}
-
-function updatePriceDisplay(){
- const p=prices[symbol];
- if(p){
-  document.getElementById('marketPrice').textContent=Number(p.mid).toFixed(5);
-  document.getElementById('forexPrice').textContent=Number(p.mid).toFixed(5);
-  document.getElementById('chartSymbol').textContent=symbol;
-  document.getElementById('feedStatus').textContent=
-   p.marketState==='open'?'Live quote received: '+p.source:
-   'Market closed or stale quote.';
- }
- drawChart();
-}
-
-function changeSymbol(){
- symbol=document.getElementById('symbol').value;
- updatePriceDisplay();
-}
+// Chart
 
 function drawChart(){
- const canvas=document.getElementById('chart');
- if(!canvas||canvas.offsetWidth===0)return;
- const w=canvas.clientWidth,h=220,dpr=window.devicePixelRatio||1;
- canvas.width=w*dpr;canvas.height=h*dpr;
+ const canvas=$('chart');
  const ctx=canvas.getContext('2d');
+ const w=canvas.clientWidth;
+ const h=canvas.clientHeight;
+ const dpr=window.devicePixelRatio||1;
+
+ canvas.width=w*dpr;
+ canvas.height=h*dpr;
  ctx.setTransform(dpr,0,0,dpr,0,0);
  ctx.clearRect(0,0,w,h);
- if(candles.length<2)return;
- const values=candles.map(c=>Number(c.close));
- let min=Math.min(...values),max=Math.max(...values);
- if(max===min)max=min+1;
- ctx.strokeStyle='#283144';
+
+ const min=Math.min(...values)-5;
+ const max=Math.max(...values)+5;
+
+ ctx.strokeStyle='#252b38';
+ ctx.lineWidth=1;
+
  for(let i=0;i<5;i++){
-  const y=i*h/4;
-  ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
+  let y=i*h/4;
+  ctx.beginPath();
+  ctx.moveTo(0,y);
+  ctx.lineTo(w,y);
+  ctx.stroke();
  }
+
  ctx.beginPath();
+
  values.forEach((v,i)=>{
-  const x=i*w/(values.length-1);
-  const y=h-(v-min)/(max-min)*h;
-  if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+  let x=i*w/(values.length-1);
+  let y=h-(v-min)/(max-min)*h;
+  if(i===0)ctx.moveTo(x,y);
+  else ctx.lineTo(x,y);
  });
- ctx.strokeStyle='#00d69a';ctx.lineWidth=2;ctx.stroke();
+
+ ctx.strokeStyle='#d4d8e3';
+ ctx.lineWidth=2;
+ ctx.stroke();
+
+ ctx.lineTo(w,h);
+ ctx.lineTo(0,h);
+ ctx.closePath();
+
+ let gradient=ctx.createLinearGradient(0,0,0,h);
+ gradient.addColorStop(0,'#343c50');
+ gradient.addColorStop(1,'#111522');
+ ctx.fillStyle=gradient;
+ ctx.fill();
 }
 
-async function loadCandles(sym){
- const response=await fetch(API+'/'+sym+'/ohlc?interval=5m&limit=100');
- if(!response.ok)throw new Error('Candle data unavailable');
- const data=await response.json();
- return (data.bars||[])
-  .filter(c=>!c.isOpen)
-  .sort((a,b)=>new Date(a.openTime)-new Date(b.openTime));
-}
+// Digit frequency
 
-/* FOREX DEMO ORDERS */
-async function openForex(side){
- if(!accountKey){
-  document.getElementById('forexMessage').textContent='Create your Forex demo account first.';
-  showSection('account');
-  return;
- }
- const volume=Number(document.getElementById('lots').value);
- if(!Number.isFinite(volume)||volume<0.01||volume>1){
-  alert('Lot size must be between 0.01 and 1.00.');
-  return;
- }
- const sl=document.getElementById('stopLoss').value;
- const tp=document.getElementById('takeProfit').value;
- const body={symbol,side,volume,type:'market'};
- if(sl)body.stopLoss=Number(sl);
- if(tp)body.takeProfit=Number(tp);
+function updateDigits(){
+ let counts=Array(10).fill(0);
 
- const message=document.getElementById('forexMessage');
- message.textContent='Sending demo order...';
+ ticks.forEach(d=>counts[d]++);
 
- try{
-  const result=await api('/api/demo/orders',{
-   method:'POST',
-   body:JSON.stringify(body)
-  });
-  message.innerHTML='<span class="green">Demo order successfully opened.</span><br>Position ID: '+(result.position?.id||'Created');
-  await loadAccount();
-  await loadPositions();
- }catch(e){
-  message.textContent='Order rejected: '+e.message;
- }
-}
+ let total=ticks.length;
 
-/* OPEN POSITIONS */
-async function loadPositions(){
- const box=document.getElementById('positionsList');
- if(!accountKey){box.textContent='Create a demo account first.';return;}
- try{
-  const data=await api('/api/demo/positions');
-  const items=Array.isArray(data)?data:(data.positions||[]);
-  document.getElementById('openCount').textContent=items.length;
-  if(!items.length){box.textContent='No open positions.';return;}
-  box.innerHTML=items.map(p=>`
-   <div class="position">
-    <strong>${p.symbol} ${p.side||p.type||''}</strong>
-    <p>Volume: ${p.volume}</p>
-    <p>Open: ${p.openPrice??p.price??'—'}</p>
-    <p>Current: ${p.currentPrice??'—'}</p>
-    <p class="${Number(p.profit)>=0?'green':'red'}">P/L: $${Number(p.profit||0).toFixed(2)}</p>
-    <button class="danger" onclick="closePosition('${p.id}')">CLOSE POSITION</button>
-   </div>
-  `).join('');
-  await loadAccount();
- }catch(e){box.textContent='Positions unavailable: '+e.message;}
-}
+ for(let i=0;i<10;i++){
+  let percentage=counts[i]/total*100;
+  let el=$('digit'+i);
 
-async function closePosition(id){
- if(!confirm('Close this demo position?'))return;
- try{
-  await api('/api/demo/positions/'+encodeURIComponent(id)+'/close',{
-   method:'POST',
-   body:JSON.stringify({})
-  });
-  await loadPositions();
-  await loadHistory();
-  await loadAccount();
- }catch(e){alert('Close failed: '+e.message);}
-}
+  el.querySelector('.stat').textContent=
+   percentage.toFixed(1)+'%';
 
-/* TRADE HISTORY */
-async function loadHistory(){
- const box=document.getElementById('historyList');
- if(!accountKey){box.textContent='Create a demo account first.';return;}
- try{
-  const data=await api('/api/demo/history?limit=50');
-  const items=Array.isArray(data)?data:(data.items||data.history||[]);
-  box.innerHTML=items.length?items.map(h=>`
-   <div class="position">
-    <strong>${h.symbol||'Trade'} ${h.side||''}</strong>
-    <p>Result: ${h.reason||'Closed'}</p>
-    <p class="${Number(h.profit)>=0?'green':'red'}">Profit: $${Number(h.profit||0).toFixed(2)}</p>
-   </div>
-  `).join(''):'No completed Forex trades.';
- }catch(e){box.textContent='History unavailable: '+e.message;}
- const digitBox=document.getElementById('digitHistory');
- digitBox.innerHTML=digitState.history.length?digitState.history.slice(0,30).map(h=>`
-  <div class="position">
-   ${h.type} | Digit ${h.digit} | ${h.result}
-   <p class="${h.pnl>=0?'green':'red'}">$${h.pnl.toFixed(2)}</p>
-   <small>${h.date}</small>
-  </div>
- `).join(''):'No digit contracts yet.';
-}
+  el.className='digitbox';
 
-/* TECHNICAL ANALYSIS SCANNER */
-function calculateRSI(values,period=14){
- let gains=0,losses=0;
- for(let i=values.length-period;i<values.length;i++){
-  const change=values[i]-values[i-1];
-  if(change>0)gains+=change;
-  else losses-=change;
- }
- const avgGain=gains/period,avgLoss=losses/period;
- if(avgLoss===0)return 100;
- return 100-(100/(1+avgGain/avgLoss));
-}
-
-async function runScanner(){
- if(scanBusy)return;
- scanBusy=true;
- const button=document.getElementById('scanButton');
- const result=document.getElementById('scannerResult');
- const sym=document.getElementById('scanSymbol').value;
- button.disabled=true;
- button.textContent='ANALYZING...';
- result.textContent='Fetching live quote and historical candles...';
-
- try{
-  const [quote,bars]=await Promise.all([
-   loadQuote(sym),
-   loadCandles(sym)
-  ]);
-
-  if(quote.marketState!=='open'||quote.stale){
-   throw new Error('Market is closed or quote is stale. Try again when the market is active.');
+  if(percentage>10.5){
+   el.classList.add('hot');
+  }else if(percentage<9.5){
+   el.classList.add('cold');
   }
-
-  const closes=bars.map(b=>Number(b.close)).filter(Number.isFinite);
-  if(closes.length<30)throw new Error('Not enough completed candles.');
-
-  const last=closes[closes.length-1];
-  const sma20=closes.slice(-20).reduce((a,b)=>a+b,0)/20;
-  const rsi=calculateRSI(closes);
-  const trend=last>sma20?'BULLISH':'BEARISH';
-
-  let signal='WAIT';
-  let explanation='Indicators do not agree strongly enough.';
-
-  if(last>sma20&&rsi>=50&&rsi<70){
-   signal='BUY';
-   explanation='Price is above SMA20 and RSI supports upward momentum.';
-  }else if(last<sma20&&rsi<=50&&rsi>30){
-   signal='SELL';
-   explanation='Price is below SMA20 and RSI supports downward momentum.';
-  }
-
-  const color=signal==='BUY'?'#00d69a':signal==='SELL'?'#fa315c':'#ffc34a';
-
-  result.innerHTML=`
-   <h3>${sym} TECHNICAL ANALYSIS</h3>
-   <p>Live mid price: ${Number(quote.mid).toFixed(5)}</p>
-   <p>Market: ${quote.marketState}</p>
-   <p>Data source: ${quote.source||'Market feed'}</p>
-   <p>Timeframe: 5 minutes</p>
-   <p>Closed candles: ${closes.length}</p>
-   <p>Trend: <strong>${trend}</strong></p>
-   <p>RSI 14: ${rsi.toFixed(2)}</p>
-   <p>SMA 20: ${sma20.toFixed(5)}</p>
-   <h2 style="color:${color}">${signal}</h2>
-   <p>${explanation}</p>
-   <small>Analysis time: ${new Date().toLocaleString()}</small>
-  `;
-
-  candles=bars;
-  drawChart();
- }catch(e){
-  result.innerHTML='<p class="red">Scanner could not complete.</p><p>'+e.message+'</p><p class="notice">Check your connection and try again. No signal has been generated.</p>';
- }finally{
-  scanBusy=false;
-  button.disabled=false;
-  button.textContent='SCAN MARKET';
  }
 }
 
-/* DIGIT CONTRACT DEMO */
-function selectContract(type){
- selectedContract=type;
- ['EVEN','ODD','OVER','UNDER'].forEach(t=>{
-  document.getElementById(t.toLowerCase()+'Btn')
-   .classList.toggle('active',t===type);
+// Market updates
+
+function updateMarket(){
+ let oldPrice=price;
+ price+=(Math.random()-.5)*12;
+
+ values.push(price);
+ if(values.length>100)values.shift();
+
+ let digit=lastDigit(price);
+ ticks.push(digit);
+ if(ticks.length>100)ticks.shift();
+
+ $('price').textContent=price.toFixed(2);
+
+ let change=(price-oldPrice)/oldPrice*100;
+ $('trendChange').textContent=
+  (change>=0?'+':'')+change.toFixed(3)+'%';
+
+ $('trendChange').className=
+  change>=0?'green':'red';
+
+ drawChart();
+ updateDigits();
+}
+
+// Demo trade
+
+function placeTrade(direction){
+
+ if(tradingStopped){
+  $('message').textContent='Trading paused: risk limit reached.';
+  return;
+ }
+
+ if(balance<stake){
+  $('message').textContent='Insufficient demo balance.';
+  return;
+ }
+
+ balance-=stake;
+
+ let trade={
+  id:Date.now()+Math.random(),
+  direction:direction,
+  stake:stake,
+  start:price,
+  status:'OPEN',
+  result:null
+ };
+
+ positions.push(trade);
+ updateBalance();
+ renderPositions();
+
+ $('message').textContent=
+  direction+' demo contract placed. Waiting for market result...';
+
+ setTimeout(()=>settleTrade(trade.id),5000);
+}
+
+function settleTrade(id){
+
+ let index=positions.findIndex(p=>p.id===id);
+ if(index<0)return;
+
+ let trade=positions.splice(index,1)[0];
+
+ let finalDigit=lastDigit(price);
+ let won=
+  trade.direction==='EVEN'
+  ?finalDigit%2===0
+  :finalDigit%2!==0;
+
+ trade.result=won?'WIN':'LOSS';
+ trade.finalDigit=finalDigit;
+
+ if(won){
+  trade.payout=trade.stake*1.9;
+  balance+=trade.payout;
+  sessionProfit+=trade.stake*.9;
+ }else{
+  trade.payout=0;
+  sessionProfit-=trade.stake;
+ }
+
+ history.unshift(trade);
+
+ if(history.length>50)history.pop();
+
+ $('message').textContent=
+  trade.direction+' '+trade.result+
+  ' | Final digit: '+finalDigit;
+
+ updateBalance();
+ renderPositions();
+ checkRisk();
+}
+
+function updateBalance(){
+ $('balance').textContent=balance.toFixed(2);
+ $('accountBalance').textContent=balance.toFixed(2);
+
+ $('sessionProfit').textContent=
+  (sessionProfit>=0?'+':'')+sessionProfit.toFixed(2);
+
+ $('accountProfit').textContent=
+  '$'+sessionProfit.toFixed(2);
+}
+
+// Positions and history
+
+function renderPositions(){
+
+ $('positionsList').innerHTML=positions.length
+ ?positions.map(p=>`
+ <div class="card">
+ <strong>${p.direction}</strong>
+ <p>Stake: $${p.stake.toFixed(2)}</p>
+ <p>Status: <span class="yellow">OPEN</span></p>
+ </div>`).join('')
+ :'No open positions.';
+
+ $('historyList').innerHTML=history.length
+ ?history.map(p=>`
+ <div class="card">
+ <strong class="${p.result==='WIN'?'green':'red'}">
+ ${p.direction} - ${p.result}
+ </strong>
+ <p>Stake: $${p.stake.toFixed(2)}</p>
+ <p>Final digit: ${p.finalDigit}</p>
+ <p>Profit: $${(p.payout-p.stake).toFixed(2)}</p>
+ </div>`).join('')
+ :'No trades yet.';
+}
+
+// Stake controls
+
+function changeStake(n){
+ stake=Math.max(1,Math.min(1000,stake+n));
+
+ $('stake').textContent=stake;
+
+ document.querySelectorAll('.stakecopy').forEach(e=>{
+  e.textContent=stake;
  });
 }
 
-function playContract(){
- const stake=Number(document.getElementById('contractStake').value);
- if(!Number.isFinite(stake)||stake<1||stake>1000){
-  alert('Enter a stake from $1 to $1,000.');
-  return;
- }
- if(stake>digitState.balance){
-  alert('Insufficient digit demo balance.');
-  return;
- }
- const digit=Math.floor(Math.random()*10);
- const win=selectedContract==='EVEN'?digit%2===0:
- selectedContract==='ODD'?digit%2===1:
- selectedContract==='OVER'?digit>4:digit<5;
+// AUTO / MANUAL
 
- const payout=win?stake*1.9:0;
- const pnl=payout-stake;
- digitState.balance+=pnl;
+function setMode(m){
+ mode=m;
 
- digitState.history.unshift({
-  type:selectedContract,
-  digit,
-  result:win?'WIN':'LOSS',
-  pnl,
-  date:new Date().toLocaleString()
- });
+ $('auto').classList.toggle('active',m==='auto');
+ $('manual').classList.toggle('active',m==='manual');
 
- localStorage.setItem(DIGIT_KEY,JSON.stringify(digitState));
- document.getElementById('digitBalance').textContent='$'+digitState.balance.toFixed(2);
- document.getElementById('contractResult').innerHTML=`
-  <h3 class="${win?'green':'red'}">${win?'WIN':'LOSS'}</h3>
-  <p>Contract: ${selectedContract}</p>
-  <p>Random digit: ${digit}</p>
-  <p>Stake: $${stake.toFixed(2)}</p>
-  <p>Net result: $${pnl.toFixed(2)}</p>
+ $('message').textContent=m.toUpperCase()+' MODE SELECTED';
+}
+
+// Demo AI market scanner
+
+function scanMarket(){
+
+ let recent=values.slice(-30);
+ let first=recent[0];
+ let last=recent[recent.length-1];
+
+ let difference=last-first;
+ let rising=difference>0;
+ let trend=Math.abs(difference)<2?'SIDEWAYS':
+  rising?'RISING':'FALLING';
+
+ let evenCount=ticks.filter(x=>x%2===0).length;
+ let oddCount=ticks.length-evenCount;
+
+ let evenRate=evenCount/ticks.length*100;
+ let oddRate=oddCount/ticks.length*100;
+
+ let suggestion=evenRate>=oddRate?'EVEN':'ODD';
+
+ let confidence=Math.max(evenRate,oddRate);
+
+ $('scantext').textContent='Analysis complete';
+
+ $('message').textContent=
+  'DEMO SCAN: '+trend+' | '+suggestion;
+
+ let old=$('scannerResult');
+ if(old)old.remove();
+
+ let result=document.createElement('div');
+ result.id='scannerResult';
+
+ result.innerHTML=`
+ <h3>FLYFX MARKET ANALYSIS</h3>
+ <p>Market: Vol 10 (1s) - Simulated</p>
+ <p>Trend: <strong>${trend}</strong></p>
+ <p>Even frequency: ${evenRate.toFixed(1)}%</p>
+ <p>Odd frequency: ${oddRate.toFixed(1)}%</p>
+ <p>Demo indication: <strong class="green">${suggestion}</strong></p>
+ <p>Frequency reading: ${confidence.toFixed(1)}%</p>
+ <p class="yellow">Historical frequency is not a prediction or guaranteed signal.</p>
  `;
+
+ $('tradePage').insertBefore(result,$('tradePage').querySelector('.tradebuttons'));
 }
 
-/* STARTUP */
-document.getElementById('digitBalance').textContent='$'+digitState.balance.toFixed(2);
+// Risk controls
 
-refreshQuotes();
-loadAccount();
-setInterval(refreshQuotes,10000);
-setInterval(()=>{
- if(accountKey&&document.visibilityState==='visible'){
-  loadAccount();
+function editRisk(type){
+
+ if(type==='loss'){
+  let v=prompt('Enter demo stop loss amount:',stopLoss);
+  if(v!==null&&Number(v)>0){
+   stopLoss=Number(v);
+   $('loss').textContent=stopLoss;
+  }
  }
-},15000);
+
+ if(type==='multiplier'){
+  let v=prompt('Enter demo multiplier:',multiplier);
+  if(v!==null&&Number(v)>0){
+   multiplier=Number(v);
+   $('multiplier').textContent=multiplier;
+  }
+ }
+}
+
+function checkRisk(){
+
+ if(sessionProfit>=takeProfit){
+  tradingStopped=true;
+  $('message').textContent='Demo take-profit limit reached. Trading paused.';
+ }
+
+ if(sessionProfit<=-stopLoss){
+  tradingStopped=true;
+  $('message').textContent='Demo stop-loss limit reached. Trading paused.';
+ }
+}
+
+// Navigation
+
+function hidePages(){
+ $('tradePage').style.display='none';
+ document.querySelectorAll('.page').forEach(p=>p.style.display='none');
+}
+
+function showTrade(){
+ hidePages();
+ $('tradePage').style.display='block';
+ $('menu').style.display='none';
+}
+
+function showPositions(){
+ hidePages();
+ $('positionsPage').style.display='block';
+ $('menu').style.display='none';
+ renderPositions();
+}
+
+function showAccount(){
+ hidePages();
+ $('accountPage').style.display='block';
+ $('menu').style.display='none';
+}
+
+function showDeposit(){
+ hidePages();
+ $('paymentPage').style.display='block';
+ $('paymentTitle').textContent='DEPOSIT';
+ $('paymentInfo').textContent=
+  'Demo balance is simulated. Real deposits are not enabled.';
+ $('menu').style.display='none';
+}
+
+function showWithdraw(){
+ hidePages();
+ $('paymentPage').style.display='block';
+ $('paymentTitle').textContent='WITHDRAW';
+ $('paymentInfo').textContent=
+  'Demo funds cannot be withdrawn. Payment integration is not connected.';
+ $('menu').style.display='none';
+}
+
+function showReal(){
+ $('menu').style.display='none';
+ alert('Real trading is not connected. FLYFX remains in DEMO mode.');
+}
+
+function showHistory(){
+ showPositions();
+}
+
+function logout(){
+ $('menu').style.display='none';
+ alert('Secure login integration is required for logout.');
+}
+
+function toggleMenu(){
+ $('menu').style.display=
+  $('menu').style.display==='block'?'none':'block';
+}
+
+// Create digit display
+
+for(let i=0;i<10;i++){
+ let el=document.createElement('div');
+ el.className='digitbox';
+ el.id='digit'+i;
+
+ el.innerHTML=`
+ <div class="digit">${i}</div>
+ <div class="stat">10.0%</div>
+ `;
+
+ $('digits').appendChild(el);
+}
+
+drawChart();
+updateDigits();
+updateBalance();
+renderPositions();
+
+setInterval(updateMarket,1000);
 
 window.addEventListener('resize',drawChart);
-</script>
 
+</script>
 </body>
 </html>
