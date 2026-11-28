@@ -4,265 +4,797 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FLYFX | AI Trading Dashboard</title>
+<title>FLYFX | AI Trading Platform</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#0d101a;color:white;
+ margin:0;
+ background:#0d101a;
+ color:white;
  font-family:Arial,sans-serif;
 }
+
+/* HEADER */
 .top{
-position:relative;
- height:55px;background:#151923;
- display:flex;align-items:center;
- justify-content:space-between;padding:0 15px;
+ height:60px;
+ background:#151923;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 12px;
+ border-bottom:1px solid #252b38;
+ position:sticky;
+ top:0;
+ z-index:1000;
+}
+
+.brand{
+ display:flex;
+ align-items:center;
+ gap:9px;
+}
+
+.logo{
+ color:#00d69a;
+ font-size:22px;
+ font-weight:bold;
+}
+
+.menu-btn{
+ background:none;
+ border:0;
+ color:white;
+ font-size:27px;
+ cursor:pointer;
+}
+
+.balance{
+ background:#252c39;
+ border-radius:25px;
+ padding:9px 12px;
+ font-size:12px;
+ font-weight:bold;
+}
+
+.deposit{
+ background:#00bd88;
+ color:white;
+ padding:10px 13px;
+ border-radius:25px;
+ border:0;
+ font-weight:bold;
+}
+
+/* SIDE MENU */
+.overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.7);
+ z-index:1998;
+}
+
+.overlay.active{display:block}
+
+.sidebar{
+ position:fixed;
+ top:0;
+ left:-320px;
+ width:min(315px,85vw);
+ height:100%;
+ overflow-y:auto;
+ background:#0c101c;
+ z-index:1999;
+ transition:left .3s ease;
+ padding-bottom:25px;
+}
+
+.sidebar.active{left:0}
+
+.profile{
+ padding:25px 18px;
  border-bottom:1px solid #252b38;
 }
-.logo{color:#00d69a;font-size:23px;font-weight:bold}
-.balance{
- background:#252c39;border-radius:25px;
- padding:10px 17px;font-weight:bold;
+
+.profile-icon{
+ display:flex;
+ align-items:center;
+ gap:13px;
 }
-.deposit{
- background:#00bd88;color:white;
- padding:10px 17px;border-radius:25px;
- border:0;font-weight:bold;
+
+.avatar{
+ width:45px;
+ height:45px;
+ border-radius:50%;
+ background:#00bd88;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:20px;
+ font-weight:bold;
 }
-.tabs{
- display:flex;gap:20px;overflow:auto;
- padding:15px;background:#10141f;
- color:#8993a5;font-size:13px;
- white-space:nowrap;
+
+.profile h3{
+ margin:0 0 6px;
+ font-size:15px;
 }
-.tabs span:first-child{color:#00d69a}
-.chartbox{padding:12px 10px;background:#111522}
-.charthead{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:12px;
- font-size:13px;color:#9ba5b7;
-}
-.historical{
- background:#e83c54;padding:9px 15px;
- border-radius:20px;color:white;
-}
-canvas{width:100%;height:300px;display:block}
-.digits{
- display:grid;grid-template-columns:repeat(10,1fr);
- background:#111522;padding:12px 4px;
- text-align:center;gap:3px;
-}
-.digit{
- background:#171d2a;border-radius:50%;
- width:32px;height:32px;margin:auto;
- display:flex;align-items:center;
- justify-content:center;font-weight:bold;
-}
-.stat{font-size:9px;color:#8490a3;margin-top:4px}
-.modes{display:grid;grid-template-columns:1fr 1fr}
-.mode{
- padding:25px 5px;text-align:center;
- background:#10141f;color:#858da0;
+
+.profile p{
+ margin:0;
+ color:#929aaa;
  font-size:12px;
 }
-.mode.active{background:#062522;color:#00d69a}
-.controls{
- display:grid;grid-template-columns:1fr 1fr;
- gap:1px;background:#252a38;
+
+.menu-item{
+ display:flex;
+ align-items:center;
+ gap:15px;
+ width:100%;
+ padding:16px 19px;
+ border:0;
+ background:transparent;
+ color:#d4d9e3;
+ text-align:left;
+ font-size:15px;
+ cursor:pointer;
 }
+
+.menu-item span{
+ width:23px;
+ font-size:19px;
+}
+
+.menu-item:hover,
+.menu-item.selected{
+ background:#172c30;
+ color:#00d69a;
+}
+
+.menu-divider{
+ border:0;
+ border-top:1px solid #252b38;
+ margin:10px 0;
+}
+
+.logout{color:#f36a83}
+
+/* NAVIGATION TABS */
+.tabs{
+ display:flex;
+ gap:20px;
+ overflow:auto;
+ padding:15px;
+ background:#10141f;
+ color:#8993a5;
+ font-size:13px;
+ white-space:nowrap;
+}
+
+.tabs span:first-child{color:#00d69a}
+
+/* CHART */
+.chartbox{
+ padding:12px 10px;
+ background:#111522;
+}
+
+.charthead{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:12px;
+ font-size:13px;
+ color:#9ba5b7;
+}
+
+.historical{
+ background:#e83c54;
+ padding:9px 12px;
+ border-radius:20px;
+ color:white;
+}
+
+canvas{
+ width:100%;
+ height:300px;
+ display:block;
+}
+
+/* DIGITS */
+.digits{
+ display:grid;
+ grid-template-columns:repeat(10,1fr);
+ background:#111522;
+ padding:12px 4px;
+ text-align:center;
+ gap:3px;
+}
+
+.digit{
+ background:#171d2a;
+ border-radius:50%;
+ width:30px;
+ height:30px;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-weight:bold;
+}
+
+.stat{
+ font-size:9px;
+ color:#8490a3;
+ margin-top:4px;
+}
+
+/* TRADING MODES */
+.modes{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+}
+
+.mode{
+ padding:22px 5px;
+ text-align:center;
+ background:#10141f;
+ color:#858da0;
+ font-size:12px;
+ cursor:pointer;
+}
+
+.mode.active{
+ background:#062522;
+ color:#00d69a;
+}
+
+/* CONTROLS */
+.controls{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:1px;
+ background:#252a38;
+}
+
 .panel{
- background:#111522;padding:18px 12px;
+ background:#111522;
+ padding:18px 12px;
  text-align:center;
 }
-.panel-title{font-size:10px;color:#929bad}
+
+.panel-title{
+ font-size:10px;
+ color:#929bad;
+}
+
 .amount{
- display:flex;justify-content:space-between;
- align-items:center;margin-top:10px;
- font-size:20px;font-weight:bold;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-top:10px;
+ font-size:20px;
+ font-weight:bold;
 }
+
 .adjust{
- background:none;color:#aeb6c4;
- border:0;font-size:24px;padding:0 8px;
+ background:none;
+ color:#aeb6c4;
+ border:0;
+ font-size:24px;
+ padding:0 8px;
 }
+
 .scanner{
- background:#211c3c;color:#a99aff;
- padding:20px 10px;border:0;
- width:100%;font-size:15px;font-weight:bold;
+ background:#211c3c;
+ color:#a99aff;
+ padding:20px 10px;
+ border:0;
+ width:100%;
+ height:100%;
+ font-size:15px;
+ font-weight:bold;
 }
-.scanner small{display:block;font-size:10px;margin-top:7px;color:#8e87b5}
+
+.scanner small{
+ display:block;
+ font-size:10px;
+ margin-top:7px;
+ color:#8e87b5;
+}
+
+/* RISK */
 .risk{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:1px;background:#252a38;margin-top:1px;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:1px;
+ background:#252a38;
+ margin-top:1px;
 }
+
 .risk .panel{padding:22px 5px}
-.risk strong{display:block;margin-top:8px;font-size:16px}
+
+.risk strong{
+ display:block;
+ margin-top:8px;
+ font-size:16px;
+}
+
 .green{color:#00d69a}
 .red{color:#fa315c}
 .yellow{color:#ffc34a}
+
+/* SESSION */
 .session{
- padding:20px 15px;color:#8791a2;
- font-size:11px;display:flex;
+ padding:20px 15px;
+ color:#8791a2;
+ font-size:11px;
+ display:flex;
  justify-content:space-between;
 }
+
 .tradebuttons{
- display:grid;grid-template-columns:1fr 1fr;
- margin-top:30px;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ margin-top:25px;
 }
+
 .tradebuttons button{
- height:105px;border:0;color:white;
- font-size:19px;font-weight:bold;
+ height:100px;
+ border:0;
+ color:white;
+ font-size:19px;
+ font-weight:bold;
 }
+
 .even{background:#00c58b}
 .odd{background:#fa2054}
+
 button{cursor:pointer}
-.footer{
- display:flex;justify-content:space-around;
- background:#111522;padding:17px;
- color:#00d69a;font-size:12px;
+
+/* AI SCANNER */
+.scanner-section,
+.account-section{
+ background:#111522;
+ padding:20px;
+ margin:15px 10px;
+ border-radius:12px;
 }
+
+.scanner-section h2,
+.account-section h2{
+ color:#00d69a;
+ font-size:19px;
+}
+
+select{
+ width:100%;
+ padding:13px;
+ background:#20283a;
+ color:white;
+ border:1px solid #343c50;
+ border-radius:7px;
+ margin-bottom:12px;
+}
+
+.action-btn{
+ width:100%;
+ padding:13px;
+ border:0;
+ border-radius:8px;
+ background:#00d69a;
+ color:#07111f;
+ font-weight:bold;
+ margin-top:8px;
+}
+
+.account-card{
+ background:#172338;
+ padding:17px;
+ border-radius:10px;
+ margin:12px 0;
+}
+
+.account-card h2{font-size:25px}
+
+.account-actions{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.account-actions button{
+ padding:13px 5px;
+ border:0;
+ border-radius:7px;
+ font-weight:bold;
+ background:#202b3c;
+ color:white;
+}
+
 #message{
- text-align:center;padding:10px;
- color:#00d69a;font-size:12px;
-}
-.menu-btn {
-  background: transparent;
-  color: white;
-  border: none;
-  font-size: 28px;
-  cursor: pointer;
+ text-align:center;
+ padding:12px;
+ color:#00d69a;
+ font-size:12px;
 }
 
-.menu-panel {
-  display: none;
-  position: absolute;
-  right: 15px;
-  top: 60px;
-  background: #151923;
-  padding: 15px;
-  border-radius: 10px;
-  z-index: 9999;
-  min-width: 170px;
+.footer{
+ display:flex;
+ justify-content:space-around;
+ background:#111522;
+ padding:18px;
+ color:#00d69a;
+ font-size:13px;
 }
 
-.menu-panel a {
-  display: block;
-  color: white;
-  padding: 12px;
-  text-decoration: none;
-  border-bottom: 1px solid #252b38;
-}
+.footer span{cursor:pointer}
 
 @media(min-width:700px){
- .chartbox,.digits,.modes,.controls,.risk,.session,
- .tradebuttons,.tabs{max-width:850px;margin-left:auto;margin-right:auto}
- canvas{height:380px}
  body{max-width:1000px;margin:auto}
+ .chartbox,.digits,.modes,.controls,
+ .risk,.session,.tradebuttons,.tabs{
+  max-width:850px;
+  margin-left:auto;
+  margin-right:auto;
+ }
+ canvas{height:380px}
 }
 </style>
 </head>
+
 <body>
 
-
+<!-- HEADER -->
 <header class="top">
-  <div class="logo">✦ FLYFX</div>
 
+ <div class="brand">
   <button class="menu-btn" onclick="toggleFlyfxMenu()">☰</button>
+  <div class="logo">✦ FLYFX</div>
+ </div>
 
-  <div id="flyfxMenu" class="menu-panel">
-    <a href="#account">My Account</a>
-    <a href="#demo">Demo Account</a>
-    <a href="#real">Real Account</a>
-    <a href="#deposit">Deposit</a>
-    <a href="#withdraw">Withdraw</a>
-    <a href="#logout">Logout</a>
-  </div>
+ <div class="balance">
+  <span id="headerType">DEMO</span>
+  $<span id="headerBalance">10000.00</span>
+ </div>
 
-  <div class="balance">R &nbsp;$0.00</div>
-  <button class="deposit" onclick="alert('Demo dashboard: deposits are not enabled.')">Deposit</button>
+ <button class="deposit" onclick="flyfxPayment('Deposit')">
+  Deposit
+ </button>
+
 </header>
 
+<!-- MENU BACKGROUND -->
+<div class="overlay" id="overlay"
+ onclick="closeFlyfxMenu()"></div>
 
+<!-- SIDE MENU -->
+<nav class="sidebar" id="sidebar">
+
+ <div class="profile">
+  <div class="profile-icon">
+   <div class="avatar">F</div>
+   <div>
+    <h3>FLYFX TRADER</h3>
+    <p>Welcome to FLYFX</p>
+   </div>
+  </div>
+ </div>
+
+ <button class="menu-item"
+ onclick="openSection('flyfx-account')">
+  <span>👤</span> My Account
+ </button>
+
+ <hr class="menu-divider">
+
+ <button class="menu-item selected"
+ onclick="flyfxAccount('DEMO',this)">
+  <span>🟢</span> Demo Account
+ </button>
+
+ <button class="menu-item"
+ onclick="flyfxAccount('REAL',this)">
+  <span>💼</span> Real Account
+ </button>
+
+ <hr class="menu-divider">
+
+ <button class="menu-item"
+ onclick="flyfxPayment('Deposit')">
+  <span>⬇️</span> Deposit
+ </button>
+
+ <button class="menu-item"
+ onclick="flyfxPayment('Withdraw')">
+  <span>⬆️</span> Withdraw
+ </button>
+
+ <button class="menu-item"
+ onclick="flyfxPayment('Transaction History')">
+  <span>🕘</span> History
+ </button>
+
+ <button class="menu-item"
+ onclick="flyfxPayment('Payment Methods')">
+  <span>💳</span> Payment Methods
+ </button>
+
+ <hr class="menu-divider">
+
+ <button class="menu-item"
+ onclick="openSection('ai-scanner')">
+  <span>✨</span> AI Market Scanner
+ </button>
+
+ <button class="menu-item"
+ onclick="flyfxPayment('Help Centre')">
+  <span>❔</span> Help Centre
+ </button>
+
+ <button class="menu-item"
+ onclick="flyfxPayment('Account Settings')">
+  <span>⚙️</span> Account Settings
+ </button>
+
+ <button class="menu-item logout"
+ onclick="flyfxLogout()">
+  <span>🚪</span> Log out
+ </button>
+
+</nav>
+
+<!-- MARKET TABS -->
 <nav class="tabs">
  <span>◉ Matches/Differs</span>
  <span>▦ Even/Odd</span>
  <span>↕ Over/Under</span>
 </nav>
 
+<!-- CHART -->
 <section class="chartbox">
+
  <div class="charthead">
-  <span>Vol 10 (1s)<br>9465.39 &nbsp; <span class="red">-0.36%</span></span>
+  <span>
+   Vol 10 (1s)<br>
+   <span id="price">9465.39</span>
+   <span class="red">-0.36%</span>
+  </span>
+
   <span class="historical">Historical View</span>
   <span>100%</span>
  </div>
+
  <canvas id="chart"></canvas>
+
 </section>
 
+<!-- DIGITS -->
 <div class="digits" id="digits"></div>
 
+<!-- MODES -->
 <section class="modes">
- <div class="mode active" id="auto" onclick="setMode('auto')">● AUTO</div>
- <div class="mode" id="manual" onclick="setMode('manual')">● MANUAL</div>
+ <div class="mode active" id="auto"
+ onclick="setMode('auto')">● AUTO</div>
+
+ <div class="mode" id="manual"
+ onclick="setMode('manual')">● MANUAL</div>
 </section>
 
+<!-- STAKE AND SCANNER -->
 <section class="controls">
+
  <div class="panel">
   <div class="panel-title">STAKE</div>
+
   <div class="amount">
    <button class="adjust" onclick="changeStake(-1)">−</button>
    $<span id="stake">10</span>
    <button class="adjust" onclick="changeStake(1)">+</button>
   </div>
  </div>
+
  <div class="panel" style="padding:0">
   <button class="scanner" onclick="scan()">
    ✨ AI Scanner
    <small id="scantext">Find best market</small>
   </button>
  </div>
+
 </section>
 
+<!-- RISK MANAGEMENT -->
 <section class="risk">
+
  <div class="panel">
   <span class="green panel-title">TAKE PROFIT</span>
   <strong>$ <span id="profit">200</span></strong>
  </div>
+
  <div class="panel">
   <span class="red panel-title">STOP LOSS</span>
   <strong>$ <span id="loss">999</span></strong>
  </div>
+
  <div class="panel">
   <span class="yellow panel-title">MULTIPLIER</span>
   <strong>× <span id="multiplier">2</span></strong>
  </div>
+
 </section>
 
+<!-- SESSION -->
 <div class="session">
- <span>● Session &nbsp; Demo</span>
+ <span>● Session &nbsp; <span id="sessionType">Demo</span></span>
  <span class="green">+0.00</span>
 </div>
 
-<div id="message">FLYFX Demo Dashboard</div>
+<div id="message">FLYFX Trading Dashboard</div>
 
+<!-- TRADE BUTTONS -->
 <section class="tradebuttons">
+
  <button class="even" onclick="trade('Even')">
- EVEN
- <div style="font-size:11px;margin-top:8px">$<span class="stakecopy">10</span></div>
+  EVEN
+  <div style="font-size:11px;margin-top:8px">
+   $<span class="stakecopy">10</span>
+  </div>
  </button>
+
  <button class="odd" onclick="trade('Odd')">
- ODD
- <div style="font-size:11px;margin-top:8px">$<span class="stakecopy">10</span></div>
+  ODD
+  <div style="font-size:11px;margin-top:8px">
+   $<span class="stakecopy">10</span>
+  </div>
  </button>
+
+</section>
+
+<!-- AI MARKET SCANNER -->
+<section class="scanner-section" id="ai-scanner">
+
+ <h2>✦ FLYFX AI MARKET SCANNER</h2>
+
+ <p>Analyze your selected market.</p>
+
+ <select id="market">
+  <option value="XAUUSD">XAUUSD - Gold</option>
+  <option value="EURUSD">EURUSD</option>
+  <option value="GBPUSD">GBPUSD</option>
+  <option value="USDJPY">USDJPY</option>
+ </select>
+
+ <button class="action-btn" onclick="scanMarket()">
+  SCAN MARKET
+ </button>
+
+ <div id="scan-result" style="margin-top:20px">
+  Scanner ready. Select a market.
+ </div>
+
+</section>
+
+<!-- MY ACCOUNT -->
+<section class="account-section" id="flyfx-account">
+
+ <h2>FLYFX MY ACCOUNT</h2>
+
+ <p>Manage your trading account.</p>
+
+ <div class="account-card">
+  <p>Account Balance</p>
+  <h2 id="accountBalance">$10,000.00</h2>
+  <p id="accountType">Demo Account</p>
+ </div>
+
+ <h3>Select Account</h3>
+
+ <div class="account-actions">
+  <button onclick="flyfxAccount('DEMO',this)">
+   Demo Account
+  </button>
+
+  <button onclick="flyfxAccount('REAL',this)">
+   Real Account
+  </button>
+ </div>
+
+ <h3>Payments</h3>
+
+ <div class="account-actions">
+  <button onclick="flyfxPayment('Deposit')">Deposit</button>
+  <button onclick="flyfxPayment('Withdraw')">Withdraw</button>
+  <button onclick="flyfxPayment('Transaction History')">
+   History
+  </button>
+  <button onclick="flyfxPayment('Payment Methods')">
+   Payment Methods
+  </button>
+ </div>
+
+ <p id="account-message" style="color:#00d69a"></p>
+
 </section>
 
 <footer class="footer">
- <span>▥ Trade</span>
- <span>◷ Positions</span>
+ <span onclick="window.scrollTo(0,0)">▥ Trade</span>
+ <span onclick="openSection('ai-scanner')">✨ Scanner</span>
+ <span onclick="openSection('flyfx-account')">◉ Account</span>
 </footer>
 
 <script>
+
+/* MENU */
+function toggleFlyfxMenu(){
+ document.getElementById('sidebar').classList.toggle('active');
+ document.getElementById('overlay').classList.toggle('active');
+}
+
+function closeFlyfxMenu(){
+ document.getElementById('sidebar').classList.remove('active');
+ document.getElementById('overlay').classList.remove('active');
+}
+
+function openSection(id){
+ closeFlyfxMenu();
+ document.getElementById(id).scrollIntoView({
+  behavior:'smooth'
+ });
+}
+
+/* ACCOUNT */
+let currentAccount='DEMO';
+
+function flyfxAccount(type,button){
+ currentAccount=type;
+
+ let balance=type==='DEMO'?'10000.00':'0.00';
+
+ document.getElementById('headerType').textContent=type;
+ document.getElementById('headerBalance').textContent=balance;
+ document.getElementById('accountBalance').textContent='$'+balance;
+ document.getElementById('accountType').textContent=type+' Account';
+ document.getElementById('sessionType').textContent=type;
+
+ document.getElementById('account-message').textContent=
+ type+' account selected. Broker connection is not active yet.';
+
+ document.querySelectorAll('.menu-item').forEach(item=>{
+  item.classList.remove('selected');
+ });
+
+ if(button){
+  button.classList.add('selected');
+ }
+
+ closeFlyfxMenu();
+}
+
+/* PAYMENT */
+function flyfxPayment(action){
+ closeFlyfxMenu();
+
+ document.getElementById('message').textContent=
+ action+' is not connected yet.';
+
+ document.getElementById('account-message').textContent=
+ action+' integration is pending.';
+}
+
+/* LOGOUT */
+function flyfxLogout(){
+ closeFlyfxMenu();
+
+ document.getElementById('message').textContent=
+ 'Secure login integration is required for logout.';
+}
+
+/* TRADING DASHBOARD */
 let stake=10;
 let mode='auto';
 let values=[];
-let price=9465;
+let price=9465.39;
 
 for(let i=0;i<65;i++){
  price+=(Math.random()-.5)*15;
@@ -270,14 +802,18 @@ for(let i=0;i<65;i++){
 }
 
 function drawChart(){
+
  const canvas=document.getElementById('chart');
  const ctx=canvas.getContext('2d');
+
  const w=canvas.clientWidth;
- const h=300;
+ const h=canvas.clientHeight;
  const dpr=window.devicePixelRatio||1;
+
  canvas.width=w*dpr;
  canvas.height=h*dpr;
- ctx.scale(dpr,dpr);
+
+ ctx.setTransform(dpr,0,0,dpr,0,0);
  ctx.clearRect(0,0,w,h);
 
  let min=Math.min(...values)-8;
@@ -285,171 +821,138 @@ function drawChart(){
 
  ctx.strokeStyle='#252b38';
  ctx.lineWidth=1;
+
  for(let i=0;i<5;i++){
   let y=i*h/4;
-  ctx.beginPath();ctx.moveTo(0,y);
-  ctx.lineTo(w,y);ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(0,y);
+  ctx.lineTo(w,y);
+  ctx.stroke();
  }
 
  ctx.beginPath();
+
  values.forEach((v,i)=>{
   let x=i*w/(values.length-1);
   let y=h-(v-min)/(max-min)*h;
+
   if(i===0)ctx.moveTo(x,y);
   else ctx.lineTo(x,y);
  });
+
  ctx.strokeStyle='#d4d8e3';
  ctx.lineWidth=2;
  ctx.stroke();
 
- let lastY=h-(values.at(-1)-min)/(max-min)*h;
+ let lastY=h-(values[values.length-1]-min)/(max-min)*h;
+
+ ctx.lineTo(w,lastY);
  ctx.lineTo(w,h);
  ctx.lineTo(0,h);
  ctx.closePath();
+
  let gradient=ctx.createLinearGradient(0,0,0,h);
  gradient.addColorStop(0,'#343c50');
  gradient.addColorStop(1,'#111522');
+
  ctx.fillStyle=gradient;
  ctx.fill();
 }
 
 function updateChart(){
  price+=(Math.random()-.5)*12;
+
  values.push(price);
+
  if(values.length>65)values.shift();
+
+ document.getElementById('price').textContent=price.toFixed(2);
+
  drawChart();
 }
 
+/* AUTO AND MANUAL */
 function setMode(m){
  mode=m;
+
  document.getElementById('auto').classList.toggle('active',m==='auto');
  document.getElementById('manual').classList.toggle('active',m==='manual');
+
  document.getElementById('message').textContent=
  m.toUpperCase()+' MODE SELECTED';
 }
 
+/* STAKE */
 function changeStake(n){
  stake=Math.max(1,stake+n);
+
  document.getElementById('stake').textContent=stake;
- document.querySelectorAll('.stakecopy').forEach(e=>e.textContent=stake);
+
+ document.querySelectorAll('.stakecopy').forEach(el=>{
+  el.textContent=stake;
+ });
 }
 
+/* DEMO SCANNER */
 function scan(){
- let trend=values.at(-1)>values.at(-5)?'Rising':'Falling';
+ let trend=values[values.length-1]>values[values.length-5]
+ ?'Rising':'Falling';
+
  document.getElementById('scantext').textContent=
- 'Demo scan: '+trend+' market';
+ 'Demo scan: '+trend;
+
  document.getElementById('message').textContent=
  'Demo analysis complete. No live trading signal.';
 }
 
+/* DEMO TRADE */
 function trade(direction){
+
  document.getElementById('message').textContent=
- direction+' selected | Demo only | No real order placed';
+ direction+' selected | Demo interface only | No real order placed';
+
 }
 
+/* DIGITS */
 const digits=document.getElementById('digits');
+
 for(let i=0;i<10;i++){
+
  let el=document.createElement('div');
- el.innerHTML='<div class="digit">'+i+'</div><div class="stat">'+
+
+ el.innerHTML=
+ '<div class="digit">'+i+'</div><div class="stat">'+
  (Math.random()*15).toFixed(1)+'%</div>';
+
  digits.appendChild(el);
 }
 
+/* AI MARKET SCANNER */
+function scanMarket(){
+
+ const market=document.getElementById('market').value;
+
+ const result=document.getElementById('scan-result');
+
+ result.innerHTML=`
+  <h3>${market} Scanner</h3>
+  <p>Scanner status: Demo mode</p>
+  <p>Live market data: Not connected</p>
+  <p>AI analysis: Awaiting market data</p>
+  <p style="color:#ffc34a">
+   No verified trading signal generated.
+  </p>
+ `;
+
+}
+
+/* START */
 drawChart();
+
 setInterval(updateChart,1000);
+
 window.addEventListener('resize',drawChart);
-</script><section id="ai-scanner" style="background:#07111f;color:white;padding:20px;border-radius:15px;margin:20px 0;">
-  <h2 style="color:#00e5a8;">FLYFX AI MARKET SCANNER</h2>
-  <p>Scan the forex market for trading opportunities.</p>
 
-  <select id="market" style="padding:12px;width:100%;margin-bottom:12px;">
-    <option value="XAUUSD">XAUUSD - Gold</option>
-    <option value="EURUSD">EURUSD</option>
-    <option value="GBPUSD">GBPUSD</option>
-    <option value="USDJPY">USDJPY</option>
-  </select>
-
-  <button onclick="scanMarket()" style="background:#00e5a8;padding:12px;width:100%;border:0;border-radius:8px;font-weight:bold;">
-    SCAN MARKET
-  </button>
-
-  <div id="scan-result" style="margin-top:20px;">
-    Scanner ready. Select a market.
-  </div>
-</section>
-
-<script>
-function scanMarket() {
-  const market = document.getElementById("market").value;
-  const result = document.getElementById("scan-result");
-
-  result.innerHTML = `
-    <h3>${market} Scanner</h3>
-    <p>Scanner status: Demo mode</p>
-    <p>Live market data connection: Not connected</p>
-    <p>AI analysis: Awaiting market data</p>
-    <p style="color:#ffcc00;">No trading signal generated yet.</p>
-  `;
-}
-</script>
-<!-- FLYFX ACCOUNT DASHBOARD -->
-<section id="flyfx-account" style="background:#07111f;color:white;padding:20px;border-radius:15px;margin:15px;font-family:Arial,sans-serif;">
-  <h2 style="color:#00d4ff;">FLYFX MY ACCOUNT</h2>
-
-  <p>Welcome to FLYFX Trading</p>
-
-  <div style="background:#10243a;padding:15px;border-radius:12px;">
-    <h3>Account Balance</h3>
-    <h2 id="flyfx-balance">$0.00</h2>
-    <p id="flyfx-type">Demo Account</p>
-  </div>
-
-  <h3>Select Account</h3>
-  <button onclick="flyfxAccount('Demo')" style="padding:12px;background:#00bcd4;border:0;border-radius:8px;margin:5px;">Demo Account</button>
-
-  <button onclick="flyfxAccount('Real')" style="padding:12px;background:#ffb300;border:0;border-radius:8px;margin:5px;">Real Account</button>
-
-  <h3>Payments</h3>
-  <button onclick="flyfxPayment('Deposit')" style="padding:12px;margin:5px;">Deposit</button>
-
-  <button onclick="flyfxPayment('Withdraw')" style="padding:12px;margin:5px;">Withdraw</button>
-
-  <h3>Account Services</h3>
-  <button onclick="flyfxPayment('Transaction History')" style="padding:12px;margin:5px;">Transaction History</button>
-
-  <button onclick="flyfxPayment('My Account')" style="padding:12px;margin:5px;">My Account</button>
-
-  <p id="flyfx-message" style="color:#00d4ff;margin-top:15px;"></p>
-
-  <button onclick="flyfxLogout()" style="background:#e53935;color:white;padding:12px;border:0;border-radius:8px;margin-top:15px;">Logout</button>
-</section>
-
-<script>
-function flyfxAccount(type) {
-  document.getElementById("flyfx-type").innerText = type + " Account";
-  document.getElementById("flyfx-balance").innerText = "$0.00";
-  document.getElementById("flyfx-message").innerText =
-    type + " account selected. Broker connection is not yet active.";
-}
-
-function flyfxPayment(action) {
-  document.getElementById("flyfx-message").innerText =
-    action + " service: Payment integration is not yet connected.";
-}
-
-function flyfxLogout() {
-  document.getElementById("flyfx-message").innerText =
-    "Logout requires secure login integration.";
-}
-</script>
-<!-- END FLYFX ACCOUNT DASHBOARD -->
-
-<script>
-function toggleFlyfxMenu() {
-  const menu = document.getElementById("flyfxMenu");
-  menu.style.display =
-    menu.style.display === "block" ? "none" : "block";
-}
 </script>
 
 </body>
