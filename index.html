@@ -132,11 +132,25 @@ button{cursor:pointer}
 </head>
 <body>
 
+
 <header class="top">
- <div class="logo">✦ FLYFX</div>
- <div class="balance">R &nbsp;$0.00</div>
- <button class="deposit" onclick="alert('Demo dashboard: deposits are not enabled.')">Deposit</button>
+  <div class="logo">✦ FLYFX</div>
+
+  <button class="menu-btn" onclick="toggleFlyfxMenu()">☰</button>
+
+  <div id="flyfxMenu" class="menu-panel">
+    <a href="#account">My Account</a>
+    <a href="#demo">Demo Account</a>
+    <a href="#real">Real Account</a>
+    <a href="#deposit">Deposit</a>
+    <a href="#withdraw">Withdraw</a>
+    <a href="#logout">Logout</a>
+  </div>
+
+  <div class="balance">R &nbsp;$0.00</div>
+  <button class="deposit" onclick="alert('Demo dashboard: deposits are not enabled.')">Deposit</button>
 </header>
+
 
 <nav class="tabs">
  <span>◉ Matches/Differs</span>
