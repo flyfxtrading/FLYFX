@@ -3,218 +3,360 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FLYFX | AI Trading</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#0d101a;color:#fff;
+ margin:0;
+ background:#0d101a;
+ color:white;
  font-family:Arial,sans-serif;
 }
-button{cursor:pointer;font-family:inherit;color:inherit}
+
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+
 .top{
- height:52px;background:#0b0e18;
- display:flex;align-items:center;justify-content:space-between;
- padding:0 12px;border-bottom:1px solid #202637;
- position:relative;z-index:10;
-}
-.brand{display:flex;align-items:center;gap:9px}
-.menu-btn{background:none;border:0;font-size:24px}
-.logo{font-size:19px;font-weight:bold;color:#00d69a}
-.balance{
- background:#202637;padding:9px 13px;border-radius:25px;
- font-size:12px;white-space:nowrap;
-}
-.deposit{
- background:#00bd88;border:0;border-radius:22px;
- padding:10px 15px;font-weight:bold;font-size:12px;
-}
-.menu-panel{
- display:none;position:absolute;top:52px;left:0;
- width:270px;background:#101522;z-index:30;
- box-shadow:0 8px 25px #000;padding:8px;
-}
-.menu-panel button{
- display:block;width:100%;text-align:left;
- background:none;border:0;padding:15px;
- border-bottom:1px solid #252b38;color:#d7dce5;
-}
-.tabs{
- height:42px;display:flex;align-items:center;
- justify-content:space-around;gap:8px;
- background:#10141f;color:#8791a3;
- font-size:11px;white-space:nowrap;
-}
-.tabs .active{color:#00d69a}
-.chartbox{background:#111522;padding:12px 9px 4px}
-.charthead{
- display:flex;align-items:center;
+ height:52px;
+ background:#0b0e18;
+ display:flex;
+ align-items:center;
  justify-content:space-between;
- color:#aab2c1;font-size:11px;
+ padding:0 12px;
+ border-bottom:1px solid #202637;
+ position:relative;
+ z-index:10;
+}
+
+.brand{display:flex;align-items:center;gap:9px}
+.menu-btn{background:none;border:0;font-size:23px}
+.logo{color:#00d69a;font-size:19px;font-weight:bold}
+
+.balance{
+ background:#202637;
+ border:0;
+ border-radius:22px;
+ padding:10px 13px;
+ font-size:12px;
+}
+
+.deposit{
+ background:#00bd88;
+ border:0;
+ border-radius:22px;
+ padding:10px 15px;
+ font-weight:bold;
+ font-size:12px;
+}
+
+.menu{
+ display:none;
+ position:absolute;
+ top:52px;
+ left:0;
+ width:250px;
+ background:#101522;
+ box-shadow:0 8px 25px #000;
+ z-index:30;
+}
+
+.menu button{
+ display:block;
+ width:100%;
+ padding:15px;
+ text-align:left;
+ background:none;
+ border:0;
+ border-bottom:1px solid #252b38;
+}
+
+.tabs{
+ height:42px;
+ background:#10141f;
+ display:flex;
+ align-items:center;
+ justify-content:space-around;
+ color:#8993a5;
+ font-size:11px;
+}
+
+.tabs .active{color:#00d69a}
+
+.chartbox{
+ background:#111522;
+ padding:12px 9px 4px;
+}
+
+.charthead{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-size:11px;
+ color:#aab2c1;
  margin-bottom:8px;
 }
-.charthead .historical{
- background:#252c3b;padding:8px 12px;
- border-radius:18px;color:#d6dce7;
+
+.charthead select{
+ background:#20283a;
+ border:0;
+ padding:8px;
+ border-radius:6px;
+ font-size:11px;
 }
-.chartarea{position:relative}
-canvas{width:100%;height:42vh;max-height:590px;
- min-height:350px;display:block}
+
+canvas{
+ width:100%;
+ height:42vh;
+ min-height:330px;
+ max-height:590px;
+ display:block;
+}
+
+/* DIGITS - ALWAYS NEUTRAL */
+
 .digits{
- height:58px;display:grid;
+ height:58px;
+ display:grid;
  grid-template-columns:repeat(10,1fr);
- background:#111522;align-items:center;
- padding:3px 2px;gap:1px;
+ align-items:center;
+ background:#111522;
 }
-.digitbox{text-align:center;min-width:0}
+
+.digitbox{text-align:center;font-size:11px}
+
 .digit{
- width:32px;height:32px;border-radius:50%;
- background:#171d2a;margin:auto;
- display:flex;align-items:center;justify-content:center;
- font-weight:bold;font-size:13px;
+ width:32px;
+ height:32px;
+ border-radius:50%;
+ margin:auto;
+ background:#171d2a;
  border:1px solid #303849;
+ display:grid;
+ place-items:center;
+ font-weight:bold;
+ color:white;
 }
-.stat{font-size:9px;color:#8490a3;margin-top:3px}
-.digitbox.hot .digit{
- border:2px solid #00d69a;
- color:#fff;box-shadow:0 0 12px #00d69a88;
- background:#087b58;
+
+.stat{
+ font-size:9px;
+ color:#8490a3;
+ margin-top:3px;
 }
-.digitbox.cold .digit{
- border:2px solid #fa315c;color:#fa315c;
+
+/* NO HOT OR COLD DIGIT COLOURS */
+
+.modes{
+ display:grid;
+ grid-template-columns:1fr 1fr;
 }
-.modes{display:grid;grid-template-columns:1fr 1fr}
+
 .mode{
- height:112px;background:#10141f;color:#657084;
- border:0;font-size:12px;
+ height:112px;
+ background:#10141f;
+ color:#657084;
+ border:0;
+ font-size:12px;
 }
-.mode.active{background:#062522;color:#00d69a}
+
+.mode.active{
+ background:#062522;
+ color:#00d69a;
+}
+
 .controls{
- display:grid;grid-template-columns:1fr 1fr;
- gap:1px;background:#252a38;
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:1px;
+ background:#252a38;
 }
-.panel{background:#111522;padding:18px 8px;text-align:center}
-.panel-title{font-size:10px;color:#929bad}
+
+.panel{
+ background:#111522;
+ padding:18px 8px;
+ text-align:center;
+}
+
+.panel-title{
+ font-size:10px;
+ color:#929bad;
+}
+
 .amount{
- display:flex;align-items:center;justify-content:space-around;
- margin-top:10px;font-size:19px;font-weight:bold;
+ display:flex;
+ align-items:center;
+ justify-content:space-around;
+ margin-top:10px;
+ font-size:19px;
+ font-weight:bold;
 }
-.adjust{background:none;border:0;color:#aeb6c4;font-size:25px}
+
+.adjust{
+ background:none;
+ border:0;
+ font-size:25px;
+ color:#aeb6c4;
+}
+
 .scanner{
- width:100%;height:100%;min-height:112px;
- background:#111522;color:#a99aff;border:0;
- font-weight:bold;font-size:12px;
+ height:100%;
+ min-height:112px;
+ width:100%;
+ background:#111522;
+ border:0;
+ color:#a99aff;
+ font-size:12px;
+ font-weight:bold;
 }
-.scanner small{display:block;font-size:10px;
- margin-top:8px;color:#777b9c}
+
+.scanner small{
+ display:block;
+ color:#777b9c;
+ margin-top:8px;
+ font-size:10px;
+}
+
 .risk{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:1px;background:#252a38;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:1px;
+ background:#252a38;
 }
+
 .risk .panel{padding:24px 3px}
-.risk strong{display:block;margin-top:9px;font-size:15px}
-.green{color:#00d69a}
-.red{color:#fa315c}
+
+.risk strong{
+ display:block;
+ margin-top:9px;
+ font-size:15px;
+}
+
+.green{color:#00d69a!important}
+.red{color:#fa315c!important}
 .yellow{color:#ffc34a}
+
 .session{
- height:112px;padding:25px 13px;
- background:#111522;display:flex;
- justify-content:space-between;align-items:center;
- font-size:11px;color:#8791a2;
+ height:105px;
+ padding:22px 13px;
+ background:#111522;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ font-size:11px;
+ color:#8791a2;
 }
+
+.message{
+ background:#111522;
+ text-align:center;
+ padding:10px;
+ font-size:11px;
+ color:#00d69a;
+}
+
 .tradebuttons{
- display:grid;grid-template-columns:1fr 1fr;
+ display:grid;
+ grid-template-columns:1fr 1fr;
 }
+
 .tradebuttons button{
- height:115px;border:0;color:white;
- font-size:18px;font-weight:bold;
+ height:115px;
+ border:0;
+ font-size:18px;
+ font-weight:bold;
 }
-.even{background:#005c43}
-.odd{background:#fa2054}
+
 .tradebuttons small{
- display:block;font-size:11px;margin-top:8px;
+ display:block;
+ font-size:11px;
+ margin-top:8px;
 }
+
+.buy{background:#005c43}
+.sell{background:#fa2054}
+.stop{background:#ff9900!important;color:white!important}
+
 .footer{
- height:58px;display:flex;justify-content:space-around;
- align-items:center;background:#111522;
- color:#778296;font-size:12px;
+ height:58px;
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ background:#111522;
  border-top:1px solid #252b38;
+ color:#778296;
+ font-size:12px;
+ position:sticky;
+ bottom:0;
 }
+
 .footer span{cursor:pointer}
 .footer .selected{color:#00d69a}
+
 .page{
- display:none;background:#0d101a;
- min-height:70vh;padding:18px;
-}
-.page h2{color:#00d69a}
-.card{
- background:#151e2d;padding:15px;
- border-radius:10px;margin:12px 0;
-}
-.action{
- background:#00bd88;color:white;border:0;
- padding:12px;border-radius:7px;
-}
-#message{
- background:#111522;text-align:center;
- padding:9px;color:#00d69a;font-size:11px;
-}
-#scannerResult{
- background:#151e2d;padding:15px;
- margin:10px;border-radius:9px;
- font-size:12px;line-height:1.8;
-}
-input,select{
- background:#20283a;color:white;
- border:1px solid #3a465b;
- padding:10px;border-radius:6px;
+ display:none;
+ min-height:70vh;
+ padding:18px;
+ background:#0d101a;
 }
 
-/* DEPOSIT POPUP */
+.page h2{color:#00d69a}
+
+.card{
+ background:#151e2d;
+ padding:15px;
+ border-radius:10px;
+ margin:12px 0;
+}
+
+.action{
+ background:#00bd88;
+ border:0;
+ padding:12px;
+ border-radius:7px;
+ margin:5px;
+}
 
 .overlay{
- display:none;position:fixed;inset:0;
- background:#000b;backdrop-filter:blur(7px);
- z-index:100;align-items:center;justify-content:center;
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000c;
+ z-index:100;
+ align-items:center;
+ justify-content:center;
  padding:18px;
 }
+
 .modal{
- width:100%;max-width:470px;
- background:#0e111c;border:1px solid #242b3a;
- border-radius:17px;overflow:hidden;
- box-shadow:0 15px 45px #0009;
+ width:100%;
+ max-width:430px;
+ background:#0e111c;
+ border:1px solid #252b38;
+ border-radius:15px;
+ padding:18px;
 }
-.modalhead{
- display:flex;align-items:center;
- justify-content:space-between;
- padding:19px;border-bottom:1px solid #252b38;
+
+.modal button{
+ padding:12px;
+ background:#20283a;
+ border:1px solid #303849;
+ border-radius:7px;
+ margin:5px;
 }
-.modalhead strong{font-size:16px}
-.modalhead small{
- display:block;color:#778296;font-size:11px;margin-top:4px;
+
+.modal input,.modal select{
+ width:100%;
+ margin:8px 0;
+ padding:12px;
+ background:#20283a;
+ border:1px solid #3a465b;
+ border-radius:6px;
 }
-.close{
- background:none;border:0;color:#8791a3;font-size:23px;
-}
-.payment-option{
- margin:10px 14px;padding:16px;
- background:#10141f;border:1px solid #252b38;
- border-radius:13px;display:flex;
- align-items:center;gap:14px;width:calc(100% - 28px);
- text-align:left;
-}
-.payment-option:last-child{margin-bottom:17px}
-.payicon{
- width:46px;height:46px;border-radius:12px;
- display:flex;align-items:center;justify-content:center;
- font-size:21px;background:#152b2a;color:#00d69a;
-}
-.payment-option strong{font-size:13px}
-.payment-option small{
- display:block;color:#8791a3;margin-top:4px;font-size:11px;
-}
-.payment-option .arrow{margin-left:auto;color:#8791a3}
+
+.small{font-size:11px;color:#8993a5}
+
 @media(min-width:700px){
  body{max-width:850px;margin:auto}
  canvas{height:480px}
@@ -225,88 +367,114 @@ input,select{
 <body>
 
 <header class="top">
+
  <div class="brand">
   <button class="menu-btn" onclick="toggleMenu()">☰</button>
   <span class="logo">✦ FLYFX</span>
  </div>
 
- <button class="balance" onclick="toggleAccount()">
+ <button class="balance" onclick="showPage('accountPage')">
   D &nbsp;$<span id="balance">10,000.00</span>
  </button>
 
- <button class="deposit" onclick="showDeposit()">Deposit</button>
+ <button class="deposit" onclick="showPayments()">Deposit</button>
 
- <div class="menu-panel" id="menu">
-  <button onclick="showAccount()">My Account</button>
+ <div class="menu" id="menu">
+  <button onclick="showPage('accountPage')">My Account</button>
   <button onclick="showTrade()">Demo Account</button>
-  <button onclick="showReal()">Real Account</button>
-  <button onclick="showDeposit()">Deposit</button>
-  <button onclick="showWithdraw()">Withdraw</button>
-  <button onclick="showPositions()">Positions / History</button>
+  <button onclick="realAccount()">Real Account</button>
+  <button onclick="showPayments()">Deposit</button>
+  <button onclick="withdraw()">Withdraw</button>
+  <button onclick="showPage('positionsPage')">Positions / History</button>
   <button onclick="logout()">Logout</button>
  </div>
-</header>
 
-<!-- TRADING DASHBOARD -->
+</header>
 
 <div id="tradePage">
 
 <nav class="tabs">
- <span>◉ Matches/Differs</span>
- <span class="active">▦ Even/Odd</span>
- <span>↕ Over/Under</span>
+ <span>◉ Markets</span>
+ <span class="active">▦ Trading</span>
+ <span>↕ Analysis</span>
 </nav>
 
 <section class="chartbox">
+
  <div class="charthead">
+
   <span>
-   Vol 10 (1s)<br>
-   <span id="price">13682.03</span>
-   <span id="trendChange" class="red">-2.27%</span>
+   <select id="market" onchange="changeMarket()">
+    <option value="EURUSD">EUR/USD</option>
+    <option value="GBPUSD">GBP/USD</option>
+    <option value="USDJPY">USD/JPY</option>
+    <option value="XAUUSD">XAU/USD GOLD</option>
+    <option value="BTCUSD">BTC/USD</option>
+   </select>
+
+   <br><br>
+
+   <span id="price">1.08500</span>
+   <span id="change" class="green">+0.00%</span>
   </span>
-  <span class="historical">100%</span>
+
+  <span>DEMO · SIMULATED</span>
+
  </div>
- <div class="chartarea">
-  <canvas id="chart"></canvas>
- </div>
+
+ <canvas id="chart"></canvas>
+
 </section>
 
 <!-- DIGITS -->
 
 <div class="digits" id="digits"></div>
 
-<!-- MODES -->
+<!-- AUTO / MANUAL -->
 
 <section class="modes">
+
  <button class="mode active" id="auto"
  onclick="setMode('auto')">● AUTO</button>
+
  <button class="mode" id="manual"
  onclick="setMode('manual')">● MANUAL</button>
+
 </section>
 
-<!-- STAKE AND SCANNER -->
+<!-- STAKE / SCANNER -->
 
 <section class="controls">
+
  <div class="panel">
-  <div class="panel-title">STAKE</div>
+
+  <div class="panel-title">STAKE / MARGIN ($)</div>
+
   <div class="amount">
    <button class="adjust" onclick="changeStake(-1)">−</button>
-   $<span id="stake">10</span>
+
+   <span id="stake">10</span>
+
    <button class="adjust" onclick="changeStake(1)">+</button>
   </div>
+
  </div>
 
  <div class="panel" style="padding:0">
+
   <button class="scanner" onclick="scanMarket()">
-   ✨ AI Scanner
-   <small id="scantext">Find best market</small>
+   ✨ AI SCANNER
+   <small id="scantext">Analyse market</small>
   </button>
+
  </div>
+
 </section>
 
-<!-- RISK -->
+<!-- RISK SETTINGS -->
 
 <section class="risk">
+
  <div class="panel" onclick="editRisk('profit')">
   <span class="green panel-title">TAKE PROFIT</span>
   <strong>$ <span id="profit">200</span></strong>
@@ -314,33 +482,47 @@ input,select{
 
  <div class="panel" onclick="editRisk('loss')">
   <span class="red panel-title">STOP LOSS</span>
-  <strong>$ <span id="loss">999</span></strong>
+  <strong>$ <span id="loss">100</span></strong>
  </div>
 
- <div class="panel" onclick="editRisk('multiplier')">
-  <span class="yellow panel-title">MULTIPLIER</span>
-  <strong>× <span id="multiplier">2</span></strong>
+ <div class="panel" onclick="editRisk('leverage')">
+  <span class="yellow panel-title">LEVERAGE</span>
+  <strong>1:<span id="leverage">10</span></strong>
  </div>
+
 </section>
 
+<!-- SESSION PROFIT / LOSS -->
+
 <div class="session">
- <span><span class="yellow">●</span> Bot &nbsp; 4T · 1W/3L</span>
- <span>$<span id="sessionStake">10</span>
- <strong class="green" id="sessionProfit">+0.00</strong></span>
+
+ <span>● Bot &nbsp;<span id="stats">0T · 0W/0L</span></span>
+
+ <span>
+  $<span id="sessionStake">10</span>
+  <strong class="green" id="sessionProfit">+0.00</strong>
+ </span>
+
 </div>
 
-<div id="message">FLYFX DEMO TRADING READY</div>
+<div class="message" id="message">
+ FLYFX DEMO SIMULATOR READY
+</div>
+
+<!-- TRADE BUTTONS -->
 
 <section class="tradebuttons">
- <button class="even" onclick="placeTrade('EVEN')">
-  EVEN
+
+ <button class="buy" id="buyButton" onclick="trade('BUY')">
+  BUY
   <small>$<span class="stakecopy">10</span></small>
  </button>
 
- <button class="odd" onclick="placeTrade('ODD')">
-  ODD
+ <button class="sell" id="sellButton" onclick="trade('SELL')">
+  SELL
   <small>$<span class="stakecopy">10</span></small>
  </button>
+
 </section>
 
 </div>
@@ -348,581 +530,966 @@ input,select{
 <!-- POSITIONS -->
 
 <div class="page" id="positionsPage">
+
  <h2>FLYFX POSITIONS</h2>
+
  <div id="positionsList">No open positions.</div>
- <h3>Recent Trades</h3>
- <div id="historyList">No trades yet.</div>
+
+ <h3>Trade History</h3>
+
+ <div id="historyList">No completed trades.</div>
+
 </div>
 
 <!-- ACCOUNT -->
 
 <div class="page" id="accountPage">
+
  <h2>MY ACCOUNT</h2>
+
  <div class="card">
-  <p>Account Type: Demo</p>
+  <p>Account: DEMO</p>
   <h2>$<span id="accountBalance">10000.00</span></h2>
-  <p>FLYFX Demo Trading Account</p>
+  <p class="small">Simulated demo funds only</p>
  </div>
- <p>Trading profit: <span id="accountProfit">$0.00</span></p>
+
+ <p>Profit: <span id="accountProfit">$0.00</span></p>
+
+ <p>Trades: <span id="accountTrades">0</span></p>
+
+ <button class="action" onclick="resetDemo()">RESET DEMO BALANCE</button>
+
+ <button class="action" onclick="showTrade()">RETURN TO TRADING</button>
+
 </div>
 
 <!-- PAYMENT PAGE -->
 
 <div class="page" id="paymentPage">
+
  <h2 id="paymentTitle">PAYMENTS</h2>
+
  <div class="card">
-  <p id="paymentInfo">Payment services are not connected.</p>
+  <p id="paymentInfo"></p>
+  <p class="small">Real-money payments are not enabled.</p>
  </div>
+
 </div>
 
-<!-- DEPOSIT MODAL -->
+<!-- AI SCANNER -->
 
-<div class="overlay" id="depositModal" onclick="outsideClose(event)">
+<div class="overlay" id="scannerModal">
+
  <div class="modal">
-  <div class="modalhead">
-   <div>
-    <strong>↓ &nbsp; Deposit</strong>
-    <small>Fund your account</small>
-   </div>
-   <button class="close" onclick="closeDeposit()">×</button>
-  </div>
 
-  <button class="payment-option" onclick="paymentMethod('M-Pesa')">
-   <span class="payicon">▯</span>
-   <span>
-    <strong>M-Pesa</strong>
-    <small>Instant mobile money</small>
-   </span>
-   <span class="arrow">➜</span>
-  </button>
+  <h3>✨ FLYFX ENTRY SCANNER</h3>
 
-  <button class="payment-option" onclick="paymentMethod('Card')">
-   <span class="payicon" style="color:#a99aff;background:#211c3c">▤</span>
-   <span>
-    <strong>Credit / Debit Card</strong>
-    <small>Visa, Mastercard</small>
-   </span>
-   <span class="arrow">➜</span>
-  </button>
+  <p class="small">Demo market analysis</p>
 
-  <button class="payment-option" onclick="paymentMethod('USDT')">
-   <span class="payicon" style="color:#ffc34a;background:#302718">₿</span>
-   <span>
-    <strong>USDT (TRC20)</strong>
-    <small>Cryptocurrency</small>
-   </span>
-   <span class="arrow">➜</span>
-  </button>
+  <select id="scanMarket">
+   <option>EUR/USD</option>
+   <option>GBP/USD</option>
+   <option>USD/JPY</option>
+   <option>XAU/USD GOLD</option>
+   <option>BTC/USD</option>
+  </select>
+
+  <button class="action" onclick="deepScan()">DEEP SCAN</button>
+
+  <div id="scanResult" class="card">Ready to analyse.</div>
+
+  <button onclick="closeScanner()">CLOSE</button>
+
  </div>
+
 </div>
 
 <footer class="footer">
- <span class="selected" onclick="showTrade()">▥ &nbsp;Trade</span>
- <span onclick="showPositions()">◷ &nbsp;Positions</span>
+
+ <span class="selected" id="tradeFooter" onclick="showTrade()">▥ Trade</span>
+
+ <span id="positionFooter" onclick="showPage('positionsPage')">◷ Positions</span>
+
 </footer>
 
 <script>
 
-// FLYFX DEMO ENGINE
+"use strict";
 
-let stake=10;
+/* FLYFX DEMO TRADING ENGINE
+   Simulated prices and trades only.
+   No live broker execution.
+*/
+
 let balance=10000;
-let mode='auto';
-let price=13682.03;
-let values=[];
-let ticks=[];
+let stake=10;
+let mode="manual";
+let leverage=10;
+
+let takeProfit=200;
+let stopLoss=100;
+
+let sessionProfit=0;
+let totalTrades=0;
+let wins=0;
+let losses=0;
+
+let running=false;
+let autoTimer=null;
+let marketTimer=null;
 let positions=[];
 let history=[];
-let sessionProfit=0;
-let takeProfit=200;
-let stopLoss=999;
-let multiplier=2;
+
+let price=1.08500;
+let values=[];
+let ticks=[];
+
+let tradeTimer=null;
+let currentTrade=null;
 let tradingStopped=false;
-let marketTimer=null;
 
 const $=id=>document.getElementById(id);
 
-function lastDigit(p){
- return Math.abs(Math.floor(p*100))%10;
+const markets={
+ EURUSD:{price:1.08500,step:.0003,digits:5},
+ GBPUSD:{price:1.27000,step:.0004,digits:5},
+ USDJPY:{price:150.500,step:.08,digits:3},
+ XAUUSD:{price:2650.00,step:1.5,digits:2},
+ BTCUSD:{price:95000,step:60,digits:2}
+};
+
+let symbol="EURUSD";
+
+/* INITIAL MARKET */
+
+function initialiseMarket(){
+
+ let m=markets[symbol];
+
+ price=m.price;
+ values=[];
+ ticks=[];
+
+ for(let i=0;i<100;i++){
+
+  price+=(Math.random()-.5)*m.step;
+
+  values.push(price);
+
+  ticks.push(Math.floor(Math.abs(price*100))%10);
+
+ }
+
+ price=m.price;
 }
 
-// Initial simulated market
+/* CHANGE MARKET */
 
-for(let i=0;i<100;i++){
- price+=(Math.random()-.5)*8;
+function changeMarket(){
+
+ if(running){
+
+  $("market").value=symbol;
+
+  $("message").textContent=
+   "Close your current position before changing markets.";
+
+  return;
+ }
+
+ symbol=$("market").value;
+
+ initialiseMarket();
+
+ updateMarketDisplay();
+ drawChart();
+ updateDigits();
+
+ $("message").textContent=
+  symbol+" DEMO MARKET SELECTED";
+}
+
+/* PRICE DISPLAY */
+
+function updateMarketDisplay(){
+
+ $("price").textContent=
+  price.toFixed(markets[symbol].digits);
+}
+
+/* MARKET UPDATE */
+
+function updateMarket(){
+
+ let old=price;
+
+ let step=markets[symbol].step;
+
+ price+=(Math.random()-.5)*step*2;
+
  values.push(price);
- ticks.push(Math.floor(Math.random()*10));
-}
-price=13682.03;
 
-// CHART
+ if(values.length>100)values.shift();
+
+ ticks.push(Math.floor(Math.abs(price*100))%10);
+
+ if(ticks.length>100)ticks.shift();
+
+ let pct=(price-old)/old*100;
+
+ $("change").textContent=
+  (pct>=0?"+":"")+pct.toFixed(3)+"%";
+
+ $("change").className=
+  pct>=0?"green":"red";
+
+ updateMarketDisplay();
+
+ drawChart();
+
+ updateDigits();
+
+ updateOpenTrade();
+}
+
+/* CHART */
 
 function drawChart(){
- const canvas=$('chart');
- if(!canvas)return;
 
- const ctx=canvas.getContext('2d');
- const w=canvas.clientWidth;
- const h=canvas.clientHeight;
- const dpr=window.devicePixelRatio||1;
+ let c=$("chart");
+
+ if(!c)return;
+
+ let ctx=c.getContext("2d");
+
+ let w=c.clientWidth;
+ let h=c.clientHeight;
+
+ let d=window.devicePixelRatio||1;
 
  if(!w||!h)return;
 
- canvas.width=w*dpr;
- canvas.height=h*dpr;
- ctx.setTransform(dpr,0,0,dpr,0,0);
+ c.width=w*d;
+ c.height=h*d;
+
+ ctx.setTransform(d,0,0,d,0,0);
+
  ctx.clearRect(0,0,w,h);
 
- const min=Math.min(...values)-5;
- const max=Math.max(...values)+5;
- const range=max-min||1;
+ let min=Math.min(...values);
+ let max=Math.max(...values);
 
- // Grid
+ let pad=(max-min)*.12||markets[symbol].step;
 
- ctx.strokeStyle='#252b38';
+ min-=pad;
+ max+=pad;
+
+ let range=max-min;
+
+ ctx.strokeStyle="#252b38";
  ctx.lineWidth=1;
 
  for(let i=0;i<5;i++){
+
   let y=i*h/4;
+
   ctx.beginPath();
   ctx.moveTo(0,y);
   ctx.lineTo(w,y);
   ctx.stroke();
- }
 
- // Market line
+ }
 
  ctx.beginPath();
 
  values.forEach((v,i)=>{
+
   let x=i*w/(values.length-1);
   let y=h-(v-min)/range*h;
 
   if(i===0)ctx.moveTo(x,y);
   else ctx.lineTo(x,y);
+
  });
 
- ctx.strokeStyle='#d5d9e4';
+ ctx.strokeStyle="#d5d9e4";
  ctx.lineWidth=2;
  ctx.stroke();
-
- // Shaded area
 
  ctx.lineTo(w,h);
  ctx.lineTo(0,h);
  ctx.closePath();
 
- let gradient=ctx.createLinearGradient(0,0,0,h);
- gradient.addColorStop(0,'#343c50');
- gradient.addColorStop(1,'#111522');
- ctx.fillStyle=gradient;
+ let g=ctx.createLinearGradient(0,0,0,h);
+
+ g.addColorStop(0,"#343c50");
+ g.addColorStop(1,"#111522");
+
+ ctx.fillStyle=g;
  ctx.fill();
 
- // Current market point
-
- let lastY=h-(values[values.length-1]-min)/range*h;
+ let y=h-(price-min)/range*h;
 
  ctx.beginPath();
- ctx.arc(w-2,lastY,3,0,Math.PI*2);
- ctx.fillStyle='#fff';
+ ctx.arc(w-2,y,3,0,Math.PI*2);
+
+ ctx.fillStyle="#00d69a";
  ctx.fill();
+
 }
 
-// DIGIT STATISTICS
+/* DIGITS: ALWAYS NEUTRAL */
 
 function updateDigits(){
+
  let counts=Array(10).fill(0);
 
- ticks.forEach(d=>counts[d]);
-
- ticks.forEach(d=>counts[d]++);
-
- let total=ticks.length;
+ ticks.forEach(n=>counts[n]++);
 
  for(let i=0;i<10;i++){
-  let percentage=counts[i]/total*100;
-  let el=$('digit'+i);
 
-  el.querySelector('.stat').textContent=
-   percentage.toFixed(1)+'%';
+  let pct=counts[i]/ticks.length*100;
 
-  el.className='digitbox';
+  let el=$("digit"+i);
 
-  if(percentage>10.5){
-   el.classList.add('hot');
-  }else if(percentage<9.5){
-   el.classList.add('cold');
-  }
+  el.querySelector(".stat").textContent=
+   pct.toFixed(1)+"%";
+
+  // Important:
+  // No red or green digit highlighting.
+  // All digits remain neutral.
+
+  el.className="digitbox";
+
  }
+
 }
 
-// MARKET UPDATE
+/* STAKE */
 
-function updateMarket(){
- let oldPrice=price;
+function changeStake(n){
 
- price+=(Math.random()-.5)*12;
+ if(running)return;
 
- values.push(price);
- if(values.length>100)values.shift();
+ stake=Math.max(1,Math.min(1000,stake+n));
 
- let digit=lastDigit(price);
- ticks.push(digit);
- if(ticks.length>100)ticks.shift();
+ $("stake").textContent=stake;
 
- $('price').textContent=price.toFixed(2);
+ $("sessionStake").textContent=stake;
 
- let change=(price-oldPrice)/oldPrice*100;
+ document.querySelectorAll(".stakecopy").forEach(e=>{
+  e.textContent=stake;
+ });
 
- $('trendChange').textContent=
-  (change>=0?'+':'')+change.toFixed(3)+'%';
-
- $('trendChange').className=
-  change>=0?'green':'red';
-
- drawChart();
- updateDigits();
 }
 
-// DEMO TRADING
+/* PLACE TRADE */
 
-function placeTrade(direction){
+function trade(direction){
 
  if(tradingStopped){
-  $('message').textContent='Trading paused: risk limit reached.';
+
+  $("message").textContent=
+   "Risk limit reached. Reset demo to continue.";
+
+  return;
+ }
+
+ if(running){
+
+  $("message").textContent=
+   "A demo position is already open.";
+
   return;
  }
 
  if(balance<stake){
-  $('message').textContent='Insufficient demo balance.';
+
+  $("message").textContent=
+   "Insufficient demo balance.";
+
   return;
  }
 
  balance-=stake;
 
- let trade={
-  id:Date.now()+Math.random(),
+ currentTrade={
+
   direction:direction,
+  market:symbol,
   stake:stake,
-  status:'OPEN',
-  result:null
+  entry:price,
+  pnl:0
+
  };
 
- positions.push(trade);
- updateBalance();
- renderPositions();
+ positions.push(currentTrade);
 
- $('message').textContent=
-  direction+' demo contract placed. Waiting for result...';
+ running=true;
 
- setTimeout(()=>settleTrade(trade.id),5000);
-}
+ $("message").textContent=
+  direction+" "+symbol+" DEMO POSITION OPEN";
 
-function settleTrade(id){
-
- let index=positions.findIndex(p=>p.id===id);
- if(index<0)return;
-
- let trade=positions.splice(index,1)[0];
-
- let finalDigit=lastDigit(price);
-
- let won=trade.direction==='EVEN'
-  ?finalDigit%2===0
-  :finalDigit%2!==0;
-
- trade.result=won?'WIN':'LOSS';
- trade.finalDigit=finalDigit;
-
- if(won){
-  trade.payout=trade.stake*1.9;
-  balance+=trade.payout;
-  sessionProfit+=trade.stake*.9;
- }else{
-  trade.payout=0;
-  sessionProfit-=trade.stake;
- }
-
- history.unshift(trade);
- if(history.length>50)history.pop();
-
- $('message').textContent=
-  trade.direction+' '+trade.result+
-  ' | Final digit: '+finalDigit;
+ showStopButton();
 
  updateBalance();
  renderPositions();
- checkRisk();
+
+ tradeTimer=setTimeout(closeTrade,15000);
+
 }
 
-function updateBalance(){
- $('balance').textContent=balance.toLocaleString('en-US',{
-  minimumFractionDigits:2,maximumFractionDigits:2
- });
+/* STOP BUTTON */
 
- $('accountBalance').textContent=balance.toFixed(2);
+function showStopButton(){
 
- $('sessionProfit').textContent=
-  (sessionProfit>=0?'+':'')+sessionProfit.toFixed(2);
+ $("buyButton").style.display="none";
 
- $('sessionProfit').className=
-  sessionProfit>=0?'green':'red';
+ $("sellButton").className="stop";
 
- $('accountProfit').textContent='$'+sessionProfit.toFixed(2);
- $('sessionStake').textContent=stake;
+ $("sellButton").innerHTML="■ STOP";
+
+ $("sellButton").onclick=stopTrade;
+
+ $("sellButton").style.gridColumn="1 / 3";
+
 }
 
-// POSITIONS AND HISTORY
+function restoreButtons(){
 
-function renderPositions(){
+ $("buyButton").style.display="block";
 
- $('positionsList').innerHTML=positions.length
- ?positions.map(p=>`
- <div class="card">
- <strong>${p.direction}</strong>
- <p>Stake: $${p.stake.toFixed(2)}</p>
- <p>Status: <span class="yellow">OPEN</span></p>
- </div>`).join('')
- :'No open positions.';
+ $("sellButton").className="sell";
 
- $('historyList').innerHTML=history.length
- ?history.map(p=>`
- <div class="card">
- <strong class="${p.result==='WIN'?'green':'red'}">
- ${p.direction} - ${p.result}
- </strong>
- <p>Stake: $${p.stake.toFixed(2)}</p>
- <p>Final digit: ${p.finalDigit}</p>
- <p>Profit: $${(p.payout-p.stake).toFixed(2)}</p>
- </div>`).join('')
- :'No trades yet.';
-}
+ $("sellButton").innerHTML=
+  'SELL<small>$<span class="stakecopy">'+stake+'</span></small>';
 
-// STAKE
+ $("sellButton").onclick=()=>trade("SELL");
 
-function changeStake(n){
- stake=Math.max(1,Math.min(1000,stake+n));
+ $("sellButton").style.gridColumn="auto";
 
- $('stake').textContent=stake;
-
- document.querySelectorAll('.stakecopy').forEach(e=>{
+ document.querySelectorAll(".stakecopy").forEach(e=>{
   e.textContent=stake;
  });
 
- $('sessionStake').textContent=stake;
 }
 
-// MODES
+function stopTrade(){
 
-function setMode(m){
- mode=m;
+ if(!running)return;
 
- $('auto').classList.toggle('active',m==='auto');
- $('manual').classList.toggle('active',m==='manual');
+ clearTimeout(tradeTimer);
 
- $('message').textContent=m.toUpperCase()+' MODE SELECTED';
+ closeTrade();
+
 }
 
-// AI SCANNER - DEMO ANALYSIS
+/* LIVE PROFIT AND LOSS */
 
-function scanMarket(){
+function updateOpenTrade(){
 
- let recent=values.slice(-30);
- let difference=recent[recent.length-1]-recent[0];
+ if(!running||!currentTrade)return;
 
- let trend=Math.abs(difference)<2?'SIDEWAYS':
-  difference>0?'RISING':'FALLING';
+ let t=currentTrade;
 
- let evenCount=ticks.filter(x=>x%2===0).length;
- let oddCount=ticks.length-evenCount;
+ let move=(price-t.entry)/t.entry;
 
- let evenRate=evenCount/ticks.length*100;
- let oddRate=oddCount/ticks.length*100;
+ if(t.direction==="SELL")move=-move;
 
- let suggestion=evenRate>=oddRate?'EVEN':'ODD';
+ t.pnl=t.stake*leverage*move;
 
- $('scantext').textContent='Analysis complete';
+ let indicator=$("message");
 
- $('message').textContent='DEMO SCAN: '+trend+' | '+suggestion;
+ indicator.innerHTML=
+  'LIVE P/L: <strong class="'+
+  (t.pnl>=0?"green":"red")+'">'+
+  (t.pnl>=0?"+":"")+
+  "$"+t.pnl.toFixed(2)+
+  '</strong>';
 
- let old=$('scannerResult');
- if(old)old.remove();
+ // Close when configured risk limit is reached.
 
- let result=document.createElement('div');
- result.id='scannerResult';
+ if(sessionProfit+t.pnl>=takeProfit||
+    sessionProfit+t.pnl<=-stopLoss){
 
- result.innerHTML=`
- <h3>FLYFX MARKET ANALYSIS</h3>
- <p>Market: Vol 10 (1s) - Simulated</p>
- <p>Trend: <strong>${trend}</strong></p>
- <p>Even frequency: ${evenRate.toFixed(1)}%</p>
- <p>Odd frequency: ${oddRate.toFixed(1)}%</p>
- <p>Demo indication: <strong class="green">${suggestion}</strong></p>
- <p>Historical frequency is not a prediction or guarantee.</p>
- `;
+  closeTrade();
 
- $('tradePage').insertBefore(
-  result,$('tradePage').querySelector('.tradebuttons')
- );
-}
-
-// RISK SETTINGS
-
-function editRisk(type){
-
- let current=type==='profit'?takeProfit:
-  type==='loss'?stopLoss:multiplier;
-
- let v=prompt('Enter new '+type+' value:',current);
-
- if(v===null)return;
-
- let number=Number(v);
- if(!Number.isFinite(number)||number<=0)return;
-
- if(type==='profit'){
-  takeProfit=number;
-  $('profit').textContent=number;
  }
 
- if(type==='loss'){
-  stopLoss=number;
-  $('loss').textContent=number;
- }
-
- if(type==='multiplier'){
-  multiplier=number;
-  $('multiplier').textContent=number;
- }
 }
+
+/* CLOSE TRADE */
+
+function closeTrade(){
+
+ if(!running||!currentTrade)return;
+
+ let t=currentTrade;
+
+ running=false;
+
+ clearTimeout(tradeTimer);
+
+ // Demo loss is limited to the reserved stake.
+
+ let pnl=Math.max(-t.stake,t.pnl);
+
+ balance+=t.stake+pnl;
+
+ sessionProfit+=pnl;
+
+ totalTrades++;
+
+ if(pnl>=0)wins++;
+ else losses++;
+
+ let result={
+
+  direction:t.direction,
+  market:t.market,
+  stake:t.stake,
+  entry:t.entry,
+  exit:price,
+  pnl:pnl,
+  result:pnl>=0?"WIN":"LOSS"
+
+ };
+
+ history.unshift(result);
+
+ if(history.length>50)history.pop();
+
+ positions=[];
+
+ currentTrade=null;
+
+ restoreButtons();
+
+ $("message").innerHTML=
+  'TRADE CLOSED: <strong class="'+
+  (pnl>=0?"green":"red")+'">'+
+  (pnl>=0?"+":"")+
+  "$"+pnl.toFixed(2)+
+  '</strong>';
+
+ updateBalance();
+
+ renderPositions();
+
+ checkRisk();
+
+}
+
+/* RISK MANAGEMENT */
 
 function checkRisk(){
 
  if(sessionProfit>=takeProfit){
+
   tradingStopped=true;
-  $('message').textContent='Demo take-profit reached. Trading paused.';
+  stopAuto();
+
+  $("message").textContent=
+   "TAKE PROFIT REACHED. BOT PAUSED.";
+
  }
 
  if(sessionProfit<=-stopLoss){
+
   tradingStopped=true;
-  $('message').textContent='Demo stop-loss reached. Trading paused.';
+  stopAuto();
+
+  $("message").textContent=
+   "STOP LOSS REACHED. BOT PAUSED.";
+
  }
+
 }
 
-// NAVIGATION
+/* AUTO / MANUAL */
 
-function hidePages(){
- $('tradePage').style.display='none';
- document.querySelectorAll('.page').forEach(p=>{
-  p.style.display='none';
+function setMode(m){
+
+ mode=m;
+
+ $("auto").classList.toggle("active",m==="auto");
+
+ $("manual").classList.toggle("active",m==="manual");
+
+ if(m==="auto"){
+
+  $("message").textContent=
+   "AUTO MODE READY - DEMO ONLY";
+
+  startAuto();
+
+ }else{
+
+  stopAuto();
+
+  $("message").textContent=
+   "MANUAL MODE ACTIVE";
+
+ }
+
+}
+
+function startAuto(){
+
+ stopAuto();
+
+ autoTimer=setInterval(()=>{
+
+  if(mode!=="auto"||running||tradingStopped)return;
+
+  if(balance<stake)return;
+
+  let recent=values.slice(-10);
+
+  let direction=
+   recent[9]>=recent[0]?"BUY":"SELL";
+
+  trade(direction);
+
+ },18000);
+
+}
+
+function stopAuto(){
+
+ if(autoTimer){
+
+  clearInterval(autoTimer);
+
+  autoTimer=null;
+
+ }
+
+}
+
+/* AI SCANNER */
+
+function scanMarket(){
+
+ $("scannerModal").style.display="flex";
+
+}
+
+function closeScanner(){
+
+ $("scannerModal").style.display="none";
+
+}
+
+function deepScan(){
+
+ let a=values.slice(-20);
+
+ let trend=
+  a[a.length-1]>a[0]?"BULLISH":"BEARISH";
+
+ let avg=a.reduce((x,y)=>x+y,0)/a.length;
+
+ let volatility=
+  (Math.max(...a)-Math.min(...a))/avg*100;
+
+ $("scanResult").innerHTML=
+
+  "<h3>FLYFX MARKET SCAN</h3>"+
+
+  "<p>Market: "+$("scanMarket").value+"</p>"+
+
+  "<p>Trend: <strong>"+trend+"</strong></p>"+
+
+  "<p>Volatility: "+volatility.toFixed(3)+"%</p>"+
+
+  "<p>Simulated price: "+
+  price.toFixed(markets[symbol].digits)+"</p>"+
+
+  "<p class='yellow'>Demo analysis only. Not a verified trading signal.</p>";
+
+}
+
+/* RISK SETTINGS */
+
+function editRisk(type){
+
+ if(running)return;
+
+ let current=
+  type==="profit"?takeProfit:
+  type==="loss"?stopLoss:leverage;
+
+ let v=prompt("Enter new "+type+" value:",current);
+
+ if(v===null)return;
+
+ let n=Number(v);
+
+ if(!Number.isFinite(n)||n<=0)return;
+
+ if(type==="profit"){
+
+  takeProfit=n;
+  $("profit").textContent=n;
+
+ }
+
+ if(type==="loss"){
+
+  stopLoss=n;
+  $("loss").textContent=n;
+
+ }
+
+ if(type==="leverage"){
+
+  leverage=Math.min(n,100);
+  $("leverage").textContent=leverage;
+
+ }
+
+}
+
+/* BALANCE DISPLAY */
+
+function updateBalance(){
+
+ $("balance").textContent=balance.toFixed(2);
+
+ $("accountBalance").textContent=balance.toFixed(2);
+
+ $("accountProfit").textContent=
+  "$"+sessionProfit.toFixed(2);
+
+ let p=$("sessionProfit");
+
+ p.textContent=
+  (sessionProfit>=0?"+":"")+
+  sessionProfit.toFixed(2);
+
+ // PROFIT GREEN / LOSS RED
+
+ p.className=
+  sessionProfit>=0?"green":"red";
+
+ $("stats").textContent=
+  totalTrades+"T · "+wins+"W/"+losses+"L";
+
+ $("accountTrades").textContent=totalTrades;
+
+ $("sessionStake").textContent=stake;
+
+}
+
+/* POSITIONS AND HISTORY */
+
+function renderPositions(){
+
+ $("positionsList").innerHTML=
+
+ positions.length?
+
+ positions.map(p=>
+
+ '<div class="card">'+
+ '<strong>'+p.direction+'</strong> '+p.market+
+ '<p>Stake: $'+p.stake.toFixed(2)+'</p>'+
+ '<p class="yellow">OPEN</p>'+
+ '</div>'
+
+ ).join("")
+
+ :"No open positions.";
+
+ $("historyList").innerHTML=
+
+ history.length?
+
+ history.map(t=>
+
+ '<div class="card">'+
+
+ '<strong class="'+
+ (t.pnl>=0?"green":"red")+'">'+
+ t.market+" "+t.direction+" "+t.result+
+ '</strong>'+
+
+ '<p>Entry: '+t.entry+'</p>'+
+
+ '<p>Exit: '+t.exit+'</p>'+
+
+ '<p>Profit/Loss: $'+t.pnl.toFixed(2)+'</p>'+
+
+ '</div>'
+
+ ).join("")
+
+ :"No completed trades.";
+
+}
+
+/* NAVIGATION */
+
+function toggleMenu(){
+
+ $("menu").style.display=
+  $("menu").style.display==="block"?"none":"block";
+
+}
+
+function showPage(id){
+
+ if(id==="positionsPage"&&running){
+  $("menu").style.display="none";
+ }
+
+ $("tradePage").style.display="none";
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.style.display="none";
  });
+
+ $(id).style.display="block";
+
+ $("menu").style.display="none";
+
+ $("tradeFooter").classList.remove("selected");
+
+ $("positionFooter").classList.toggle(
+  "selected",id==="positionsPage"
+ );
+
+ if(id==="positionsPage")renderPositions();
+
 }
 
 function showTrade(){
- hidePages();
- $('tradePage').style.display='block';
- $('menu').style.display='none';
- setFooter(0);
+
+ document.querySelectorAll(".page").forEach(p=>{
+  p.style.display="none";
+ });
+
+ $("tradePage").style.display="block";
+
+ $("menu").style.display="none";
+
+ $("tradeFooter").classList.add("selected");
+
+ $("positionFooter").classList.remove("selected");
+
  drawChart();
+
 }
 
-function showPositions(){
- hidePages();
- $('positionsPage').style.display='block';
- $('menu').style.display='none';
- renderPositions();
- setFooter(1);
+/* DEPOSIT AND WITHDRAWAL */
+
+function showPayments(){
+
+ showPage("paymentPage");
+
+ $("paymentTitle").textContent="DEPOSIT";
+
+ $("paymentInfo").textContent=
+  "Real deposits are not enabled. FLYFX requires approved brokerage licensing, client-fund arrangements and payment-provider integration.";
+
 }
 
-function showAccount(){
- hidePages();
- $('accountPage').style.display='block';
- $('menu').style.display='none';
+function withdraw(){
+
+ showPage("paymentPage");
+
+ $("paymentTitle").textContent="WITHDRAWAL";
+
+ $("paymentInfo").textContent=
+  "Real withdrawals are not enabled. This demo does not hold customer funds.";
+
 }
 
-function showDeposit(){
- $('depositModal').style.display='flex';
- $('menu').style.display='none';
-}
+function realAccount(){
 
-function closeDeposit(){
- $('depositModal').style.display='none';
-}
+ $("menu").style.display="none";
 
-function outsideClose(e){
- if(e.target===$('depositModal'))closeDeposit();
-}
+ alert(
+  "Real trading is locked until FLYFX has the required regulatory approvals, live execution infrastructure and payment arrangements."
+ );
 
-function paymentMethod(method){
- closeDeposit();
- hidePages();
- $('paymentPage').style.display='block';
- $('paymentTitle').textContent=method.toUpperCase();
-
- $('paymentInfo').textContent=
-  method+' payment integration is not connected yet. '+
-  'No real money has been deposited.';
-}
-
-function showWithdraw(){
- hidePages();
- $('paymentPage').style.display='block';
- $('paymentTitle').textContent='WITHDRAW';
- $('paymentInfo').textContent=
-  'Withdrawals are not enabled. Connect and verify a payment provider first.';
- $('menu').style.display='none';
-}
-
-function showReal(){
- $('menu').style.display='none';
- alert('Real broker execution is not connected. Demo mode remains active.');
-}
-
-function toggleAccount(){
- toggleMenu();
-}
-
-function toggleMenu(){
- $('menu').style.display=
-  $('menu').style.display==='block'?'none':'block';
 }
 
 function logout(){
- $('menu').style.display='none';
- alert('Secure login integration is not connected yet.');
+
+ $("menu").style.display="none";
+
+ alert("Secure account login is not connected yet.");
+
 }
 
-function setFooter(n){
- document.querySelectorAll('.footer span').forEach((e,i)=>{
-  e.classList.toggle('selected',i===n);
- });
+/* RESET DEMO */
+
+function resetDemo(){
+
+ if(running)stopTrade();
+
+ stopAuto();
+
+ mode="manual";
+
+ balance=10000;
+ sessionProfit=0;
+
+ totalTrades=0;
+ wins=0;
+ losses=0;
+
+ history=[];
+ positions=[];
+
+ tradingStopped=false;
+
+ $("auto").classList.remove("active");
+ $("manual").classList.add("active");
+
+ updateBalance();
+
+ renderPositions();
+
+ $("message").textContent="DEMO ACCOUNT RESET";
+
 }
 
-// CREATE DIGITS
+/* CREATE DIGITS */
 
 for(let i=0;i<10;i++){
- let el=document.createElement('div');
- el.className='digitbox';
- el.id='digit'+i;
 
- el.innerHTML=`
- <div class="digit">${i}</div>
- <div class="stat">10.0%</div>
- `;
+ let el=document.createElement("div");
 
- $('digits').appendChild(el);
+ el.className="digitbox";
+
+ el.id="digit"+i;
+
+ el.innerHTML=
+  '<div class="digit">'+i+
+  '</div><div class="stat">10.0%</div>';
+
+ $("digits").appendChild(el);
+
 }
 
-// INITIALISE
+/* START ENGINE */
+
+initialiseMarket();
+
+updateBalance();
+
+updateDigits();
 
 drawChart();
-updateDigits();
-updateBalance();
+
 renderPositions();
 
-window.addEventListener('resize',drawChart);
-
 marketTimer=setInterval(updateMarket,1000);
+
+window.addEventListener("resize",drawChart);
 
 </script>
 </body>
